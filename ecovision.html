@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcoVision — Levi Monte</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="bar"><div class="wrap">
+  <a class="brand" href="index.html">Levi Monte <span>projects 2025–26</span></a>
+  <nav class="tabs">
+    <a href="index.html">Home</a>
+    <a class="on" href="ecovision.html">EcoVision</a>
+    <a href="spectrometer.html">Spectrometer</a>
+    <a href="jlab.html">Jefferson Lab</a>
+    <a href="materials.html">Materials ML</a>
+    <a href="more.html">More builds</a>
+    <a href="about.html">About</a>
+  </nav>
+</div></div>
+
+<main class="wrap narrow page">
+  <h1>EcoVision: an autonomous drone that hunts spotted lanternflies</h1>
+
+  <div class="titleblock">
+    <div><span class="k">Dates</span><span class="v">Apr 2026 – present</span></div>
+    <div><span class="k">Role</span><span class="v">Solo build (frame CAD by a classmate)</span></div>
+    <div><span class="k">Tools</span><span class="v">ArduPilot, Python, YOLOv8, Raspberry Pi</span></div>
+    <div><span class="k">Status</span><span class="v">Phase 1 done · Phase 2 testing</span></div>
+  </div>
+
+  <p class="lead">Spotted lanternflies are an invasive insect spreading across the eastern U.S. Each egg mass
+    hatches 30–50 nymphs, and today they're mostly controlled by hand or by spraying whole areas. I wanted to
+    know: can a small drone find them by itself and spray only the target, using a fraction of the chemical?</p>
+
+  <div class="grid g3">
+    <figure><img src="images/drone-hover.jpg" alt="EcoVision hovering"><figcaption>Flight 10: steady hover</figcaption></figure>
+    <figure><img src="images/onboard-detection.jpg" alt="Onboard detection frame"><figcaption>What the onboard model sees</figcaption></figure>
+    <figure><img src="images/drone-bench.jpg" alt="Drone on the bench"><figcaption>On the bench</figcaption></figure>
+  </div>
+
+  <h2>How it works</h2>
+  <div class="flow">camera → <b>YOLOv8 on Raspberry Pi 5</b> → same target in <b>3 frames</b> → relay → diaphragm pump → <b>0.6 s burst</b> → 8 s cooldown → wait for target to clear</div>
+  <p>The Pi runs a four-class detector (egg masses, early nymphs, late nymphs, adults) on the camera feed. A
+    detection only counts if it shows up in three frames in a row, which filters out one-frame false alarms.
+    The spray logic lives in one small module with a hard cap: no matter what the rest of the code asks for, the
+    pump can't run longer than 2 seconds. Flight is handled separately by a Pixhawk 6C running ArduCopter.</p>
+
+  <h3>Hardware</h3>
+  <table class="spec">
+    <tr><td>Airframe</td><td>18 × 18 in frame, CF-PLA (CAD by a classmate; I bonded, reinforced and built on it). Carbon-fiber landing legs on slide-adjustable friction clamps, mounted with brass heat-set inserts so screws thread into metal, not plastic.</td></tr>
+    <tr><td>Power</td><td class="num">4 × 1000 KV motors · 9 in props · 30 A ESCs · 4S LiPo</td></tr>
+    <tr><td>Flight control</td><td>Pixhawk 6C on vibration-isolating foam pads; PM07 power board; M9N GPS raised on a mast away from motor wiring</td></tr>
+    <tr><td>Compute + camera</td><td>Raspberry Pi 5 on its own USB-C battery; Raspberry Pi AI camera, forward-facing</td></tr>
+    <tr><td>Spray</td><td>Diaphragm pump on a 5 V opto-isolated relay; ~100 mL of dyed water for testing</td></tr>
+  </table>
+
+  <h3>Vision model</h3>
+  <table class="spec">
+    <tr><td>Data</td><td>~3,000 labeled adult images, plus 3,476 egg-mass photos I collected from iNaturalist and labeled in Roboflow</td></tr>
+    <tr><td>Training</td><td>Retrained from COCO-pretrained YOLOv8 on the combined set, then exported to NCNN to run on the Pi's CPU</td></tr>
+    <tr><td>Accuracy (mAP50)</td><td class="num">late nymph 0.91 · adult 0.78 · early nymph 0.76 · egg mass 0.60</td></tr>
+  </table>
+  <p>Egg masses are the hardest class: they're flat, bark-colored and look different at every age. Most of my
+    training photos are close-ups from citizen scientists, not the angle a drone sees. That gap is the main thing
+    I want to close next.</p>
+
+  <h3>Safety</h3>
+  <ul class="plain">
+    <li>30 m geofence and 15 m ceiling; returns or lands on low battery or if the ground station link drops for 5 s.</li>
+    <li>No RC transmitter: everything runs through the ground station, with my cursor on disarm for every flight.</li>
+    <li>Props go on last, with the battery unplugged. Only dyed water — no pesticides.</li>
+  </ul>
+
+  <h2>What went wrong, and what each failure taught me</h2>
+  <p>Eleven test flights, one ESC fire and several flips. The part I'm proudest of is the diagnosis.</p>
+  <ol class="log">
+    <li><span class="d">May 2026</span>First time the flight controller armed. On the way, I found all four ESC
+      signal leads plugged in backwards and a motor-to-output mapping error — caught with a one-motor-at-a-time test.</li>
+    <li><span class="d">Jun 2026</span>An ESC caught fire after a prop came off and the controller pushed full
+      throttle. The power system was over-propped on 6S, so I moved to 4S (which matched my motors and ESCs) and
+      removed a silent auto-start script that had armed the motors without warning.</li>
+    <li><span class="d">Jul 30 – Aug 8</span>Two flips. The flight log pointed at a weak motor, so I replaced all four.
+      It flipped again. The real cause: props that weren't retained — I could pull them off by hand, and two had
+      the wrong bore. The fire and the first two flips all traced back to that one mechanical problem.</li>
+    <li><span class="d">Aug–Sep 2026</span>With props fixed, the logs got honest. I estimated where the center of
+      gravity sat from the four motor outputs (thrust per corner, then a moment balance) and moved it from 25% to
+      3.9% of the half-diagonal. I also isolated a constant yaw disturbance (the clockwise pair working harder than
+      the counter-clockwise pair) and tested a heat-soaked motor for demagnetized magnets with a hand-spun voltage test.</li>
+    <li><span class="d">Sep 13, 2026</span>Flight 9: about 1° average attitude error, holding 2.34 m against a
+      2.33 m target.</li>
+    <li><span class="d">Sep 2026</span>Flights 10 and 11: first soft landings.</li>
+  </ol>
+  <p><strong>Biggest lesson:</strong> the logs describe symptoms, not causes. Now I check the simple physical
+    things first and decide what a test has to show before I run it.</p>
+
+  <div class="grid g2">
+    <figure><img src="images/shattered-props.jpg" alt="Shattered props"><figcaption>After a flip: only the props broke</figcaption></figure>
+    <figure><img src="images/flight9-log.png" alt="Flight 9 attitude plot"><figcaption>Flight 9: roll vs. desired roll</figcaption></figure>
+  </div>
+
+  <h2>Next: phase 2</h2>
+  <ul class="plain">
+    <li>Bench precision: hit rate and distance from target center at 30, 60 and 90 cm, ~20 sprays each.</li>
+    <li>Close the egg-mass accuracy gap with drone-angle photos of real bark.</li>
+    <li>Compare chemical used per target against broadcast spraying.</li>
+    <li>Damp liquid slosh in the tank, which shows up in the attitude logs when it's carrying water.</li>
+  </ul>
+
+  <p class="links"><a href="https://github.com/LeviMonte/EcoVision">Code</a>
+    <a href="ecovision-notebook.pdf">Engineering notebook (PDF)</a></p>
+
+  <div class="pager"><a href="index.html">← Home</a><a href="spectrometer.html">Spectrometer →</a></div>
+</main>
+<footer class="wrap narrow">Levi Monte · last updated Nov 2026</footer>
+<script src="site.js"></script>
+</body>
+</html>

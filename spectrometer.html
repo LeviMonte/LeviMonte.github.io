@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spectrometer — Levi Monte</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="bar"><div class="wrap">
+  <a class="brand" href="index.html">Levi Monte <span>projects 2025–26</span></a>
+  <nav class="tabs">
+    <a href="index.html">Home</a>
+    <a href="ecovision.html">EcoVision</a>
+    <a class="on" href="spectrometer.html">Spectrometer</a>
+    <a href="jlab.html">Jefferson Lab</a>
+    <a href="materials.html">Materials ML</a>
+    <a href="more.html">More builds</a>
+    <a href="about.html">About</a>
+  </nav>
+</div></div>
+
+<main class="wrap narrow page">
+  <h1>Measuring the Rydberg constant from sunlight with a homemade spectrometer</h1>
+
+  <div class="titleblock">
+    <div><span class="k">Dates</span><span class="v">Oct 2026 (under a month)</span></div>
+    <div><span class="k">Role</span><span class="v">Solo</span></div>
+    <div><span class="k">Tools</span><span class="v">AutoCAD, 3D printing, Raspberry Pi, Python</span></div>
+    <div><span class="k">Result</span><span class="v">R to ±0.035%</span></div>
+  </div>
+
+  <p class="lead">Before using an instrument on anything unknown, I wanted proof I could trust it. So I tested it
+    on a number physics already knows exactly: the Rydberg constant, which fixes the wavelengths of hydrogen's
+    spectral lines. The Sun is a free hydrogen source — its atmosphere absorbs those wavelengths, leaving dark
+    lines in sunlight.</p>
+
+  <div class="result">
+    <div class="big">R = (1.09652 ± 0.00038) × 10⁷ m⁻¹</div>
+    <div>±0.035% (1σ) — within 0.7σ of the accepted value for hydrogen, 1.0967758 × 10⁷ m⁻¹.</div>
+  </div>
+
+  <h2>The instrument</h2>
+  <div class="grid g3">
+    <figure><img src="images/spectrometer-v1.jpg" alt="Cardboard prototype"><figcaption>v1: cardboard. ~5% wavelength accuracy; couldn't hold alignment.</figcaption></figure>
+    <figure><img src="images/spectrometer-cad.png" alt="AutoCAD model"><figcaption>v2 designed in AutoCAD</figcaption></figure>
+    <figure><img src="images/spectrometer-v2.jpg" alt="Printed spectrometer"><figcaption>v2 printed and assembled</figcaption></figure>
+  </div>
+  <div class="flow">slit → collimating lens → <b>grating</b> → camera lens → sensor</div>
+  <table class="spec">
+    <tr><th>Part</th><th>What I used</th></tr>
+    <tr><td>Slit</td><td>Two razor blades, gap set with a 0.15 mm feeler gauge</td></tr>
+    <tr><td>Collimator</td><td>Achromatic lens, f = 95 mm</td></tr>
+    <tr><td>Grating</td><td>1000 line/mm transmission film</td></tr>
+    <tr><td>Camera</td><td>Raspberry Pi HQ camera (Sony IMX477, 12-bit raw) + 16 mm lens, at 33° to the beam; covers 365–765 nm at ~0.20 nm per pixel</td></tr>
+    <tr><td>Body</td><td>Black PLA, three print plates (~400 g), friction and snap fits; three design versions before printing</td></tr>
+    <tr><td>Software</td><td>Python on a Pi 3B+: live view at boot, raw capture with auto-exposure and saturation checks, calibration, analysis</td></tr>
+  </table>
+
+  <h2>Calibration</h2>
+  <p>A fluorescent lamp gave me reference lines: two mercury lines with exact wavelengths, plus three phosphor
+    lines whose centers are only approximate. A quadratic pixel-to-wavelength fit through all five gave a 0.155 nm
+    RMS residual. Best resolution: 1.87 nm FWHM.</p>
+  <table class="spec data">
+    <tr><th>Line</th><th>Reference (nm)</th><th>Residual (nm)</th></tr>
+    <tr><td>Hg</td><td class="num">435.833</td><td class="num">−0.096</td></tr>
+    <tr><td>Tb (phosphor)</td><td class="num">487.7</td><td class="num">+0.250</td></tr>
+    <tr><td>Hg</td><td class="num">546.074</td><td class="num">−0.214</td></tr>
+    <tr><td>Eu (phosphor)</td><td class="num">611.6</td><td class="num">+0.047</td></tr>
+    <tr><td>Eu (phosphor)</td><td class="num">631.1</td><td class="num">+0.013</td></tr>
+  </table>
+  <p>That's good to a few tenths of a nanometer — not enough for a 0.05% measurement on its own. So the real
+    wavelength scale comes from the Sun itself (below).</p>
+
+  <h2>Measurement</h2>
+  <p>On October 31, from 13:21 to 15:30, the box sat in shade at a window with its slit aimed at white paper in
+    direct sun. That scatters the full solar spectrum into the slit without ever pointing the instrument at the
+    Sun. A capture ran every 10 minutes, at two exposures each (so a passing cloud couldn't saturate both), six raw
+    frames per exposure plus dark frames. Usable data: <span class="num">14 time slots · 28 stacks · 168 frames</span>.</p>
+  <figure class="wide"><img src="images/solar-spectrum.png" alt="Measured solar spectrum vs. atlas"><figcaption>One measured spectrum (blue) against the Kitt Peak solar atlas blurred to my resolution (red)</figcaption></figure>
+
+  <h2>Analysis</h2>
+  <p><strong>The key idea:</strong> use the Sun's own metal lines as the ruler, with every hydrogen line masked
+    out, so R is never assumed anywhere.</p>
+  <ol>
+    <li>Dark-subtract each stack, correct a 3.2° tilt of the lines on the sensor, collapse to a spectrum.</li>
+    <li>Fit the published solar atlas (blurred to my resolution) to each spectrum using hundreds of iron,
+      magnesium, sodium and calcium lines. This pins a per-capture offset, one scale correction to the mercury
+      calibration (−0.25 nm per 100 nm), and the resolution (3.03 nm).</li>
+    <li>Fit each hydrogen line and correct for pull from neighboring lines (measured on the blurred atlas).</li>
+    <li>Convert air to vacuum wavelengths and compute R from each line; combine by uncertainty.</li>
+  </ol>
+  <table class="spec data">
+    <tr><th>Line</th><th>Measured (nm, air)</th><th>Accepted (nm, air)</th><th>Used?</th></tr>
+    <tr><td>H-β</td><td class="num">486.27 ± 0.12</td><td class="num">486.13</td><td>Yes — carries most of the weight</td></tr>
+    <tr><td>H-α</td><td class="num">655.7 ± 1.0</td><td class="num">656.28</td><td>Yes — low weight (red end less certain)</td></tr>
+    <tr><td>H-γ</td><td>—</td><td class="num">434.05</td><td>No — blends with the CH G-band at this resolution</td></tr>
+    <tr><td>H-δ</td><td class="num">411.6</td><td class="num">410.17</td><td>No — outside the calibrated range</td></tr>
+  </table>
+
+  <h3>Error budget</h3>
+  <table class="spec data">
+    <tr><th>Source</th><th>Size (10⁷ m⁻¹)</th><th>Share of R</th></tr>
+    <tr><td>Statistical (scatter over 14 slots)</td><td class="num">0.00001</td><td class="num">0.001%</td></tr>
+    <tr><td>Systematic (scale model, blend correction, resolution)</td><td class="num">0.00031</td><td class="num">0.028%</td></tr>
+    <tr><td>Analysis choices (half the range of 7 variants)</td><td class="num">0.00023</td><td class="num">0.021%</td></tr>
+    <tr><td><strong>Total</strong></td><td class="num"><strong>0.00038</strong></td><td class="num"><strong>0.035%</strong></td></tr>
+  </table>
+  <p>The error is almost all systematic, so more data wouldn't help — better calibration would.</p>
+
+  <h2>Honest notes</h2>
+  <ul class="plain">
+    <li>Two earlier analysis versions were rejected. One printed a value from a single capture because of a bug — it
+      happened to land near the right answer, and I threw it out anyway. The other failed its own consistency check.</li>
+    <li>I fixed the final version's rules before computing R, then ran seven variants and report all of them.</li>
+    <li>H-γ was excluded after I saw the data (it merged with the G-band).</li>
+  </ul>
+
+  <h2>Problems I had to solve</h2>
+  <table class="spec data">
+    <tr><th>Problem</th><th>How I found it</th><th>Fix</th></tr>
+    <tr><td>No spectrum on the sensor</td><td>Live view stayed dark</td><td>Camera was tilted down; re-leveled</td></tr>
+    <tr><td>Slanted lines</td><td>Lines angled across the frame</td><td>Grating holder glued crooked; scraped and re-squared</td></tr>
+    <tr><td>Washed-out frames</td><td>Covering the slit didn't darken it</td><td>Light leak at the camera; reseated, sealed the lid</td></tr>
+    <tr><td>Calibration drifted ~25 px</td><td>Mercury lines moved between sessions</td><td>Calibrate every session; per-capture offset from solar lines</td></tr>
+    <tr><td>Pi restarts mid-run</td><td>Undervoltage flags</td><td>Capture schedule that survives reboots</td></tr>
+  </table>
+
+  <h2>Next</h2>
+  <ul class="plain">
+    <li>A neon lamp (lines from 585–703 nm) to pin down the red end and shrink H-α's error.</li>
+    <li>Refocus to under 2 nm resolution, then repeat on a second clear day.</li>
+    <li>Blind test: identify a salt someone else picks, from its flame spectrum.</li>
+  </ul>
+
+  <p class="links"><a href="rydberg-writeup.pdf">Full write-up (PDF)</a>
+    <a href="https://github.com/LeviMonte/spectrometer">Code</a></p>
+
+  <div class="pager"><a href="ecovision.html">← EcoVision</a><a href="jlab.html">Jefferson Lab →</a></div>
+</main>
+<footer class="wrap narrow">Levi Monte · last updated Nov 2026</footer>
+<script src="site.js"></script>
+</body>
+</html>

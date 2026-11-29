@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jefferson Lab — Levi Monte</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="bar"><div class="wrap">
+  <a class="brand" href="index.html">Levi Monte <span>projects 2025–26</span></a>
+  <nav class="tabs">
+    <a href="index.html">Home</a>
+    <a href="ecovision.html">EcoVision</a>
+    <a href="spectrometer.html">Spectrometer</a>
+    <a class="on" href="jlab.html">Jefferson Lab</a>
+    <a href="materials.html">Materials ML</a>
+    <a href="more.html">More builds</a>
+    <a href="about.html">About</a>
+  </nav>
+</div></div>
+
+<main class="wrap narrow page">
+  <h1>Jefferson Lab: a cheaper way to read cryogenic pressure sensors</h1>
+
+  <div class="titleblock">
+    <div><span class="k">Dates</span><span class="v">Summer 2026</span></div>
+    <div><span class="k">Program</span><span class="v">SRGS mentorship, cryogenics group</span></div>
+    <div><span class="k">Tools</span><span class="v">C++, Modbus TCP, PLC ladder logic</span></div>
+    <div><span class="k">Mentors</span><span class="v">JLab cryogenics staff</span></div>
+  </div>
+
+  <p class="lead">Jefferson Lab's accelerator runs on superconducting cavities kept at about 2 K, and its cryogenic
+    systems rely on pressure sensors read through PLC analog input cards. My project was to design
+    a cheaper, leaner replacement for one of those cards.</p>
+
+  <div class="grid g2">
+    <figure><img src="images/jlab-board.jpg" alt="Sensor-reading board"><figcaption>My board on the bench (no lab hardware shown)</figcaption></figure>
+    <figure><img src="images/jlab-ladder.png" alt="Ladder logic"><figcaption>Ladder logic: poll, convert, fault-check</figcaption></figure>
+  </div>
+
+  <h2>What I built</h2>
+  <div class="flow">24 V pressure transducer → <b>4–20 mA loop</b> → shunt → ADC → my firmware → <b>Modbus TCP</b> → PLC → pressure</div>
+  <h3>Sensor front end</h3>
+  <p>The transducer reports pressure as a current between 4 and 20 mA. A shunt resistor turns that current into a
+    voltage the board can read. I did a two-point calibration (known currents at both ends of the range) so the
+    reading doesn't depend on the resistor's tolerance or the supply's actual voltage.</p>
+  <h3>Firmware</h3>
+  <ul class="plain">
+    <li>Replaced the standard Modbus library with my own minimal Modbus TCP server that handles exactly the one
+      request the PLC makes (read holding register). That freed about 1 KB of the board's 2 KB of RAM and ~11 KB of
+      its 32 KB of flash.</li>
+    <li>Integer-only math, since the chip has no floating-point hardware.</li>
+    <li>A running-average filter to smooth noise, and proper Modbus error responses for bad requests.</li>
+  </ul>
+  <h3>PLC side</h3>
+  <p>Ladder logic that opens a socket to the board, polls it, converts current to pressure, checks for sensor
+    faults, and recovers if communication drops.</p>
+
+  <h2>What I learned</h2>
+  <p>Beyond the project, I learned how CEBAF works end to end: electrons come off a laser-lit gallium-arsenide
+    photocathode, then get accelerated by superconducting niobium RF cavities. Niobium only superconducts below
+    about 9.3 K, so the cavities need liquid helium — and below helium's 2.17 K lambda point it becomes a superfluid,
+    which is why the lab runs at about 2 K. Seeing how much infrastructure it takes to keep physics that cold is a
+    big part of why I'm interested in cryogenics and superconducting magnets.</p>
+
+  <div class="pager"><a href="spectrometer.html">← Spectrometer</a><a href="materials.html">Materials ML →</a></div>
+</main>
+<footer class="wrap narrow">Levi Monte · last updated Nov 2026</footer>
+<script src="site.js"></script>
+</body>
+</html>
