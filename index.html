@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Levi's Maker Portfolio</title>
 <meta name="description" content="What I've built, broken, and discovered: an autonomous drone, a homemade optical spectrometer, a materials prediction engine, and a sensor board for Jefferson Lab.">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header>
@@ -56,7 +56,7 @@
     <img src="img/discovery-efficiency.png" alt="Top materials found versus number of tests for each search strategy" onerror="this.outerHTML='&lt;div class=ph&gt;figure: img/discovery-efficiency.png&lt;/div&gt;'">
     <figcaption>How many of the top 5% of superconductors each strategy found, as a function of how many it "tested."</figcaption>
   </figure>
-  <p>Every week there's a new "AI will cure cancer and solve the Riemann hypothesis by Friday" headline, and the projects behind them usually brag about one thing: how accurate the model is. I know, I'm about to make another AI project. But in a real lab, accuracy isn't what slows you down. Experiments are, and every synthesis costs days and real money. So my question was narrower: if a model knows how unsure it is, can it find the best materials in fewer experiments?</p>
+  <p>Every week there's a new "AI will cure cancer and solve another Millennium Prize problem by Friday" headline, and the projects behind them usually brag about one thing: how accurate their model is. But in a real lab, accuracy isn't what slows you down. Experiments are, and every synthesis costs days and real money. So I built my own engine aimed at efficiency instead: if a model knows how unsure it is, can it find the best materials in fewer experiments?</p>
   <p>To test that without a lab, I used datasets where every answer was already measured (12,888 superconductors, plus a set of small molecules) and only let each search strategy see an answer after it "paid" for one test. Each round, it picked a batch, got those results, retrained, and picked again. Strategies that used the model's predictions found the top materials way faster than random guessing: about 580 of the top 644 superconductors within roughly 2,500 tests, versus around 100 for random.</p>
   <p class="more"><a href="materials.html">Full materials page: the setup, the two kinds of uncertainty, and the results →</a></p>
 
@@ -70,7 +70,7 @@
   <p>The pressure transducers put out a 4 to 20 mA current signal. I read it with an Arduino, calibrated both ends of the range, and sent the values to the lab's PLC over Ethernet. For power, I started with a voltage divider and ended up on a buck converter, which was cheaper. Then I casually rewrote Modbus, the protocol the PLC talks in. Full Modbus is built for big industrial networks with tons of features, but here there are only two ends talking, and the PLC only ever asks one question. So I cut it down to exactly that. It freed up about 1 KB of RAM and 11 KB of flash on a board that only has 2 KB of RAM to begin with. On the PLC side, I wrote the ladder logic that polls the board, converts current to pressure, and recovers when the connection drops.</p>
   <p>Since other people probably need the same thing, I turned it into a library. It's now officially in the Arduino Library Manager as <a href="https://github.com/LeviMonte/ArduinoRemoteIO">ModbusResponder</a>, so anyone can install it for their own use.</p>
   <div class="pair">
-    <figure><img src="img/jlab-hmi.jpg" alt="Touchscreen HMI showing 2.33 atm" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/jlab-hmi.jpg&lt;/div&gt;'"><figcaption>Adding a touchscreen HMI was my idea, so I programmed that too. Here it's reading live pressure through my board.</figcaption></figure>
+    <figure><img src="img/jlab-hmi.jpg" alt="Touchscreen HMI showing 2.33 atm" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/jlab-hmi.jpg&lt;/div&gt;'"><figcaption>The touchscreen HMI was an unplanned addition. I had some spare time at the end, so I programmed it too. Here it's reading live pressure through my board.</figcaption></figure>
     <figure><img src="img/jlab-library-manager.jpg" alt="ModbusResponder in the Arduino Library Manager" onerror="this.outerHTML='&lt;div class=ph&gt;screenshot: img/jlab-library-manager.jpg&lt;/div&gt;'"><figcaption>My library in the Arduino Library Manager.</figcaption></figure>
   </div>
 
@@ -83,7 +83,7 @@
 
   <h3>Science Olympiad electric vehicles</h3>
   <p class="meta">2025 to now · Arduino, ESP32, C++</p>
-  <p>The event: build a car that drives a course and stops on a target as close as possible to a set time, and the course changes every competition. Our early runs were rough. We kept iterating, I wrote my first PID controller, and by the end of the season it was stopping within 5 cm and we took Virginia state bronze. This year's car is a full redesign: an ESP32, dual wheel encoders, a gyroscope, and a control page I pull up on my phone at the starting line, all running on 8 AA batteries.</p>
+  <p>The event consists of building a car that drives a course and stops on a target as close as possible to a set time, and the course changes every competition. Its early runs were rough. I kept iterating, I wrote my first PID controller, and by the end of the season it was stopping within 5 cm and took Virginia state bronze. This year's car is a full redesign: an ESP32, dual wheel encoders, a gyroscope, and a control page I pull up on my phone at the starting line, all running on 8 AA batteries.</p>
 
   <h3>Algeblock (iOS app)</h3>
   <p class="meta">2026 · Basic Swift</p>
@@ -103,7 +103,7 @@
 
 <script>
 (function(){
-  var imgs=["sb-plane","sb-plane-flip","sb-plane-garage","sb-ev","sb-ev-run","sb-algeblock","sb-parachute","sb-drone-grass","sb-pixhawk","sb-carbon-leg","sb-solder","sb-bench","sb-labeling","sb-moment"];
+  var imgs=["build-01","build-02","build-03","build-04","build-05","build-06","build-07","build-08","build-09","build-10","build-11","build-12","build-13","build-14","build-15","build-16"];
   for(var i=imgs.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=imgs[i];imgs[i]=imgs[j];imgs[j]=t;}
   var box=document.getElementById('slides');
   imgs.forEach(function(n,k){var im=document.createElement('img');im.src='img/'+n+'.jpg';im.alt='';if(k===0)im.className='on';box.appendChild(im);});
