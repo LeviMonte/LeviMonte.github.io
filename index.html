@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maker Portfolio | Levi Monte</title>
+<title>Levi's Maker Portfolio</title>
 <meta name="description" content="Things I've built: an autonomous drone, a homemade spectrometer, a sensor card for Jefferson Lab, and a few smaller builds.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <p class="name">Maker Portfolio</p>
-  <p class="sub">Levi Monte · things I've built, broken, and figured out</p>
+  <p class="name">Levi's Maker Portfolio</p>
+  <p class="sub">Stuff I've built, broken, and figured out (mostly in my room)</p>
   <nav>
-    <a href="ecovision.html">Drone</a><a href="spectrometer.html">Spectrometer</a><a href="materials.html">Materials engine</a><a href="#jlab">Jefferson Lab</a><a href="#smaller">Smaller builds</a><a href="#about">The builder</a>
+    <a href="ecovision.html">Drone</a><a href="spectrometer.html">Spectrometer</a><a href="materials.html">Materials engine</a><a href="#jlab">Jefferson Lab</a><a href="#smaller">Smaller builds</a><a href="#about">About me</a>
   </nav>
 </header>
 
 <main>
-  <p>Hi! This is my maker portfolio, kept like a lab notebook. Each project has what I was trying to find out, what I built, what went wrong, and the numbers. The three biggest ones have their own pages if you want the full story: <a href="ecovision.html">the drone</a>, <a href="spectrometer.html">the spectrometer</a>, and <a href="materials.html">the materials engine</a>.</p>
+  <p>Hi, I'm Levi! This is where I keep my projects, kind of like a lab notebook. For each build there's what I was trying to find out, what I made, what went wrong, and the numbers. The three biggest ones have their own pages if you want the full story: <a href="ecovision.html">the drone</a>, <a href="spectrometer.html">the spectrometer</a>, and <a href="materials.html">the materials engine</a>.</p>
 
   <div class="video">
     <!-- Replace VIDEO_ID with the YouTube video ID (the part after watch?v= ) -->
@@ -63,10 +63,17 @@
 
   <h2 id="jlab">Jefferson Lab: a cheaper way to read cryogenic pressure sensors</h2>
   <p class="meta">Summer 2026 · SRGS internship, cryogenics group · C++, Modbus TCP, PLC ladder logic</p>
+  <figure>
+    <img src="img/jlab-bench.jpg" alt="My test bench: pressure transducer, Arduino, PLC and touchscreen" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/jlab-bench.jpg&lt;/div&gt;'">
+    <figcaption>My test bench at the lab: the pressure transducer, my Arduino board, the PLC, and the touchscreen showing the reading.</figcaption>
+  </figure>
   <p>Jefferson Lab's accelerator runs on superconducting cavities kept at about 2 K, and the cryogenic systems watch their pressure sensors through expensive PLC input cards. My project was a cheaper, leaner replacement for one of those cards.</p>
   <p>The sensor puts out a 4 to 20 mA current. I ran that through a shunt resistor into an Arduino, calibrated it at both ends of the range so it didn't depend on the resistor's tolerance, and served the reading to the lab's PLC over Ethernet. The standard Modbus library didn't fit in the board's 2 KB of RAM, so I wrote my own tiny Modbus TCP server that answers the one request the PLC actually makes. That freed about <span class="num">1 KB of RAM</span> and <span class="num">11 KB of flash</span>. I also wrote the ladder logic on the PLC side that polls the board, converts current to pressure, and recovers when the connection drops.</p>
   <p>I cleaned up the Modbus part into a library, and it's now in the Arduino Library Manager as <a href="https://github.com/LeviMonte/ArduinoRemoteIO">ModbusResponder</a>.</p>
-  <p class="caption">No lab hardware, schematics, or data are shown here.</p>
+  <div class="pair">
+    <figure><img src="img/jlab-hmi.jpg" alt="Touchscreen showing 2.33 atm" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/jlab-hmi.jpg&lt;/div&gt;'"><figcaption>The PLC's screen reading pressure through my board.</figcaption></figure>
+    <figure><img src="img/jlab-library-manager.jpg" alt="ModbusResponder in the Arduino Library Manager" onerror="this.outerHTML='&lt;div class=ph&gt;screenshot: img/jlab-library-manager.jpg&lt;/div&gt;'"><figcaption>My library showing up in the Arduino IDE. That was a good day.</figcaption></figure>
+  </div>
 
   <h2 id="smaller">Smaller builds</h2>
 
@@ -82,15 +89,15 @@
   <p class="meta">2026 · solo · Swift, Apple Screen Time API</p>
   <p>An app that locks my distracting apps until I solve an integral. It cut my screen time roughly in half, about a dozen people at school use it, and after 1,000+ integrals I'm a lot faster at calculus.</p>
 
-  <h2 id="about">The builder</h2>
+  <h2 id="about">About me</h2>
   <div class="pair">
-    <figure><img src="img/me-jump.jpg" alt="Me jumping as the drone lifts off behind me" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/me-jump.jpg&lt;/div&gt;'"><figcaption>The drone lifted off, and so did I.</figcaption></figure>
-    <figure><img src="img/me-aura.jpg" alt="Me in a suit with arms out and the drone hovering behind me" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/me-aura.jpg&lt;/div&gt;'"><figcaption>Same field, slightly more composed.</figcaption></figure>
+    <figure><img src="img/me-aura.jpg" alt="Me in a suit with arms out and the drone hovering behind me" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/me-aura.jpg&lt;/div&gt;'"><figcaption>My Tony Stark moment.</figcaption></figure>
+    <figure><img src="img/me-jump.jpg" alt="Me jumping as the drone lifts off behind me" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/me-jump.jpg&lt;/div&gt;'"><figcaption>The less composed version. It lifted off, and so did I.</figcaption></figure>
   </div>
-  <p>I'm Levi, a junior in Northern Virginia. Almost everything on this page started as a question I couldn't stop thinking about, and most of it got built in my room between band rehearsals. I play saxophone, and the soundtrack in the video is my own arrangement.</p>
+  <p>I'm a junior in Northern Virginia. Almost every project here started as a question I couldn't stop thinking about, and most of them got built in my room between band rehearsals. When I'm not building, I'm playing saxophone. The soundtrack in the video is my own arrangement.</p>
   <p>Code for the Jefferson Lab library is on <a href="https://github.com/LeviMonte">GitHub</a>.</p>
 </main>
 
-<footer>Levi Monte · maker portfolio · last updated December 2026</footer>
+<footer>Levi Monte · last updated December 2026</footer>
 </body>
 </html>
