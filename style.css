@@ -1,0 +1,48 @@
+/* Levi Monte, project notebook. Plain on purpose. */
+:root{
+  --ink:#1d1d1b;
+  --soft:#5b5a55;
+  --paper:#fbfaf6;
+  --rule:#e3e0d6;
+  --accent:#d9480f;
+}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:Charter,"Bitstream Charter","Iowan Old Style",Georgia,serif;
+  line-height:1.6;
+}
+main,header,footer{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding-top:36px}
+header .name{font-size:1.9rem;font-weight:700;margin:0;letter-spacing:-.01em}
+header .sub{color:var(--soft);margin:.2rem 0 0}
+nav{margin:14px 0 6px;font-family:ui-sans-serif,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:.85rem}
+nav a{margin-right:14px;white-space:nowrap;display:inline-block}
+a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:3px}
+a:hover{color:var(--accent)}
+h2{font-size:1.35rem;margin:2.4rem 0 .3rem;padding-top:1rem;border-top:1px solid var(--rule)}
+h3{font-size:1.05rem;margin:1.6rem 0 .2rem}
+p{margin:.6rem 0}
+.meta{font-family:ui-sans-serif,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:.8rem;color:var(--soft);margin:.1rem 0 .6rem}
+.num{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.85rem;background:#f1eee5;padding:1px 6px;border-radius:3px;white-space:nowrap}
+.video{position:relative;padding-top:56.25%;background:#111;margin:18px 0 6px;border-radius:4px;overflow:hidden}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.caption,figcaption{font-size:.85rem;color:var(--soft);margin:.3rem 0 0}
+figure{margin:16px 0}
+figure img{width:100%;display:block;border-radius:3px;border:1px solid var(--rule)}
+.ph{border:1px dashed #c9c4b5;border-radius:3px;padding:28px 14px;text-align:center;color:#9a958a;font-family:ui-sans-serif,-apple-system,Helvetica,Arial,sans-serif;font-size:.8rem;background:#f6f4ee}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.pair{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.88rem}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:ui-sans-serif,-apple-system,Helvetica,Arial,sans-serif;font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);font-weight:600}
+code,pre{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.82rem}
+pre{background:#f1eee5;padding:10px 12px;border-radius:3px;overflow-x:auto;white-space:pre-wrap}
+ul,ol{padding-left:1.2rem}
+li{margin:.25rem 0}
+.log li{margin:.5rem 0}
+.log b{font-family:ui-sans-serif,-apple-system,Helvetica,Arial,sans-serif;font-size:.8rem;color:var(--accent)}
+.more{font-family:ui-sans-serif,-apple-system,Helvetica,Arial,sans-serif;font-size:.85rem}
+footer{color:var(--soft);font-size:.8rem;padding:40px 20px 50px;font-family:ui-sans-serif,-apple-system,Helvetica,Arial,sans-serif}
+@media print{nav,.video{display:none}body{background:#fff}}

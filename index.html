@@ -1,90 +1,102 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Levi Monte — Projects</title>
-<meta name="description" content="Engineering projects by Levi Monte: an autonomous drone that protects trees from invasive lanternflies, a homemade spectrometer that measured the Rydberg constant, Jefferson Lab cryogenics work, and more.">
-<link rel="stylesheet" href="styles.css">
+<title>Levi Monte | projects</title>
+<meta name="description" content="Things I've built: an autonomous drone, a homemade spectrometer, a sensor card for Jefferson Lab, and a few smaller builds.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<div class="bar"><div class="wrap">
-  <a class="brand" href="index.html">Levi Monte <span>projects 2025–26</span></a>
-  <nav class="tabs">
-    <a class="on" href="index.html">Home</a>
-    <a href="ecovision.html">EcoVision</a>
-    <a href="spectrometer.html">Spectrometer</a>
-    <a href="jlab.html">Jefferson Lab</a>
-    <a href="materials.html">Materials ML</a>
-    <a href="more.html">More builds</a>
-    <a href="about.html">About</a>
+<header>
+  <p class="name">Levi Monte</p>
+  <p class="sub">Junior, Northern Virginia. I build things, break them, and figure out why.</p>
+  <nav>
+    <a href="#drone">Drone</a><a href="#spectrometer">Spectrometer</a><a href="#jlab">Jefferson Lab</a><a href="#ml">Materials ML</a><a href="#smaller">Smaller builds</a><a href="#about">About</a>
   </nav>
-</div></div>
+</header>
 
-<main class="wrap">
-  <div class="home">
-    <div>
-      <h1>Levi Monte</h1>
-      <p>I'm a junior in Northern Virginia. I build things, test them until they break, and then figure out
-        exactly why. This is what I've built over the last year and a half — click any project to go deeper.</p>
-      <div class="now">
-        <b>Now:</b> EcoVision phase 2 (spray precision testing)<br>
-        <b>Last summer:</b> cryogenics, Jefferson Lab<br>
-        <b>Code:</b> <a href="https://github.com/LeviMonte">github.com/LeviMonte</a>
-      </div>
-    </div>
-    <div>
-      <div class="video">
-        <!-- Replace VIDEO_ID with your YouTube video's ID -->
-        <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Levi Monte — portfolio video"
-          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-      </div>
-      <p class="caption">1:38 overview. Music: Bernstein's <em>Candide</em> Overture, arranged for four saxophones —
-        I recorded the parts myself, over a MIDI backing track.</p>
-    </div>
-  </div>
+<main>
+  <p>Hi! This page is mostly a lab notebook. Each project has what I was trying to find out, what I built, what went wrong, and the numbers. The two biggest ones have their own pages if you want the full story.</p>
 
-  <div class="tiles">
-    <a class="tile" href="ecovision.html">
-      <div class="thumb"><img src="images/drone-hover.jpg" alt="EcoVision drone hovering"></div>
-      <div class="body"><h3>EcoVision drone</h3>
-        <p>Finds invasive spotted lanternflies with onboard vision and sprays only the target.</p>
-        <span class="stat">4-class detector · ~1° hover · 11 test flights</span></div>
-    </a>
-    <a class="tile" href="spectrometer.html">
-      <div class="thumb"><img src="images/spectrometer-v2.jpg" alt="3D-printed spectrometer"></div>
-      <div class="body"><h3>Homemade spectrometer</h3>
-        <p>Designed and printed it, then measured the Rydberg constant from sunlight.</p>
-        <span class="stat">R = 1.09652 × 10⁷ m⁻¹ · ±0.035%</span></div>
-    </a>
-    <a class="tile" href="jlab.html">
-      <div class="thumb"><img src="images/jlab-board.jpg" alt="Sensor-reading board"></div>
-      <div class="body"><h3>Jefferson Lab</h3>
-        <p>A cheaper, leaner replacement for a PLC sensor card for cryogenic pressure sensors.</p>
-        <span class="stat">custom Modbus TCP server · ~1 KB RAM freed</span></div>
-    </a>
-    <a class="tile" href="materials.html">
-      <div class="thumb"><img src="images/discovery-curve.png" alt="Discovery curves"></div>
-      <div class="body"><h3>Materials discovery ML</h3>
-        <p>Does a model that knows its own uncertainty find the best materials faster?</p>
-        <span class="stat">deep ensembles · active learning</span></div>
-    </a>
-    <a class="tile" href="more.html">
-      <div class="thumb"><img src="images/ev.jpg" alt="Science Olympiad electric vehicle"></div>
-      <div class="body"><h3>Plane, EVs &amp; more</h3>
-        <p>My first flight controller, two Science Olympiad electric vehicles, and an iOS app.</p>
-        <span class="stat">EV: Virginia state bronze (6th)</span></div>
-    </a>
-    <a class="tile" href="about.html">
-      <div class="thumb"><img src="images/band.jpg" alt="Marching band"></div>
-      <div class="body"><h3>About me</h3>
-        <p>Saxophone soloist, music teacher for students with special needs, calculus tutor.</p>
-        <span class="stat">3× Virginia state champion band</span></div>
-    </a>
+  <div class="video">
+    <!-- Replace VIDEO_ID with the YouTube video ID (the part after watch?v= ) -->
+    <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID?rel=0" title="Levi Monte: 1:38 project video" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
   </div>
+  <p class="caption">The 90-second version. The soundtrack is my own arrangement of Bernstein's <i>Candide</i> Overture for four saxophones. I recorded all four parts.</p>
+
+  <h2 id="drone">EcoVision: a drone that hunts spotted lanternflies</h2>
+  <p class="meta">April 2026 to now · solo build (frame CAD by a classmate) · ArduPilot, Python, YOLOv8, Raspberry Pi</p>
+  <figure>
+    <img src="img/drone-hover.jpg" alt="EcoVision hovering over grass" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/drone-hover.jpg&lt;/div&gt;'">
+    <figcaption>Steady hover this fall. It took nine flights and one fire to get here.</figcaption>
+  </figure>
+  <p>Spotted lanternflies are spreading across Virginia, and right now people mostly fight them by squishing them or spraying whole areas. I wanted to see if a small drone could find them on its own and spray only the bug. A Raspberry Pi runs a vision model I trained to spot four life stages, from egg masses to adults, and when the same target shows up in three frames in a row it fires a short burst of (dyed) water.</p>
+  <p>Getting it to fly was the hard part. Eleven test flights, one ESC fire, and a string of flips that the flight logs blamed on a weak motor. I replaced all four motors and it flipped again. The real problem was that my props weren't actually retained. I could pull them off by hand. After that, I used the motor outputs to work out where the center of gravity really was and moved it from 25% to <span class="num">3.9%</span> off center. On flight 9 it held about <span class="num">1°</span> of attitude error.</p>
+  <p class="more"><a href="ecovision.html">Full drone writeup: hardware, the vision model, every failure, and what's next →</a></p>
+
+  <h2 id="spectrometer">A homemade spectrometer that measured the Rydberg constant</h2>
+  <p class="meta">October 2026 · solo · AutoCAD, 3D printing, Raspberry Pi HQ camera, Python</p>
+  <div class="pair">
+    <figure>
+      <img src="img/spectrometer-cardboard.jpg" alt="Cardboard spectrometer, version 1" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/spectrometer-cardboard.jpg&lt;/div&gt;'">
+      <figcaption>Version 1: cardboard. About 5% off, and it never stayed aligned.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/spectrometer-printed.jpg" alt="3D-printed spectrometer, version 2" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/spectrometer-printed.jpg&lt;/div&gt;'">
+      <figcaption>Version 2: three print plates, a razor-blade slit, and a Pi camera.</figcaption>
+    </figure>
+  </div>
+  <p>Before I point an instrument at something unknown, I want proof I can trust it. So I tested mine on a number physics already knows: the Rydberg constant, which sets where hydrogen's spectral lines fall. The Sun's atmosphere absorbs at exactly those wavelengths, so sunlight works as a free hydrogen source.</p>
+  <p>On October 31 I captured the solar spectrum every ten minutes for two hours, calibrated the wavelength scale against hundreds of the Sun's own iron and magnesium lines, and fit the hydrogen lines. I got <span class="num">R = (1.09652 ± 0.00038) × 10⁷ m⁻¹</span>, which is within <span class="num">0.7σ</span> of the accepted value. Almost all of that error is systematic, so the next step is better calibration, not more data.</p>
+  <p class="more"><a href="spectrometer.html">Full spectrometer writeup: design, calibration, error budget, and the bugs →</a></p>
+
+  <h2 id="jlab">Jefferson Lab: a cheaper way to read cryogenic pressure sensors</h2>
+  <p class="meta">Summer 2026 · SRGS internship, cryogenics group · C++, Modbus TCP, PLC ladder logic</p>
+  <p>Jefferson Lab's accelerator runs on superconducting cavities kept at about 2 K, and the cryogenic systems watch their pressure sensors through expensive PLC input cards. My project was a cheaper, leaner replacement for one of those cards.</p>
+  <p>The sensor puts out a 4 to 20 mA current. I ran that through a shunt resistor into an Arduino, calibrated it at both ends of the range so it didn't depend on the resistor's tolerance, and served the reading to the lab's PLC over Ethernet. The standard Modbus library didn't fit in the board's 2 KB of RAM, so I wrote my own tiny Modbus TCP server that answers the one request the PLC actually makes. That freed about <span class="num">1 KB of RAM</span> and <span class="num">11 KB of flash</span>. I also wrote the ladder logic on the PLC side that polls the board, converts current to pressure, and recovers when the connection drops.</p>
+  <p>I cleaned up the Modbus part into a library, and it's now in the Arduino Library Manager as <a href="https://github.com/LeviMonte/ArduinoRemoteIO">ModbusResponder</a>.</p>
+  <p class="caption">No lab hardware, schematics, or data are shown here.</p>
+
+  <h2 id="ml">Does knowing what you don't know help you find materials faster?</h2>
+  <p class="meta">Summer to fall 2026 · solo · Python, PyTorch, deep ensembles</p>
+  <figure>
+    <img src="img/discovery-efficiency.png" alt="Top materials found versus number of tries for each search strategy" onerror="this.outerHTML='&lt;div class=ph&gt;figure: img/discovery-efficiency.png&lt;/div&gt;'">
+    <figcaption>How many of the top 5% of superconductors each strategy found, as a function of how many it "tested."</figcaption>
+  </figure>
+  <p>Most "AI finds new materials" projects report how accurate the model is. I wanted to know something more practical: if a model can tell you how unsure it is, does that help you find the best materials in fewer tries? In a real lab, every try costs time and money.</p>
+  <p>I hid the best materials in public datasets (a pool of 12,888 superconductors, plus a set of small molecules), then let different search strategies pick one candidate at a time, retrain, and pick again. Strategies that used the model's uncertainty found the top materials much faster than random search. The honest limits: this is a test on data that already exists, not a new material, and superconductor models are worst exactly where it matters most, on cuprates and hydrides.</p>
+
+  <h2 id="smaller">Smaller builds</h2>
+
+  <h3>RC plane and my first flight controller</h3>
+  <p class="meta">Summer 2025 · solo · C++, Arduino, foam</p>
+  <p>My first real build. A foam plane with Arduino radios and a flight controller I wrote from scratch in C++. It took off on the first try and then flipped right over, because the center of gravity was too far back. Later it cracked in half and I rebuilt it. A year later the same balance problem showed up on the drone, and that time I could find it in the data.</p>
+
+  <h3>Science Olympiad electric vehicles</h3>
+  <p class="meta">2025–26 and 2026–27 · build captain</p>
+  <p>The car has to drive a set distance and stop on a mark. My first one, an Arduino on two AA batteries, found the mark at our first competition, sat there for one second, and then drove into the wall. Six weeks of redesign and my first PID controller later, it stopped within <span class="num">5 cm</span> and we took Virginia state bronze. This year's car is a full redesign on an ESP32 with dual encoders, a gyroscope, and a control page I can open on my phone at the starting line.</p>
+
+  <h3>Algeblock (iOS app)</h3>
+  <p class="meta">2026 · solo · Swift, Apple Screen Time API</p>
+  <p>An app that locks my distracting apps until I solve an integral. It cut my screen time roughly in half, about a dozen people at school use it, and after 1,000+ integrals I'm a lot faster at calculus.</p>
+
+  <h2 id="about">About me</h2>
+  <figure>
+    <img src="img/me.jpg" alt="Levi Monte" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/me.jpg&lt;/div&gt;'">
+  </figure>
+  <p>I taught myself Algebra 2 through Calculus BC in ninth grade and I'm taking multivariable now. Most of what I build starts as a question I can't stop thinking about.</p>
+  <p>Outside of building, I play saxophone. I'm a section leader and one of three soloists in a marching band that's won the Virginia state championship three years in a row, and I arrange music by ear. About 80 hours a year I teach music to students with special needs through United Sound, and I tutor friends in calculus and chemistry.</p>
+  <table>
+    <tr><th>Competition</th><th>Role</th><th>Result</th></tr>
+    <tr><td>Science Olympiad, Electric Vehicle</td><td>Build captain</td><td>Virginia state bronze</td></tr>
+    <tr><td>Science Olympiad, Cybersecurity</td><td>Team member</td><td>Virginia state runner-up</td></tr>
+    <tr><td>CyberPatriot</td><td>Linux/Cisco captain</td><td>Platinum tier</td></tr>
+    <tr><td>Academic Team</td><td>Captain</td><td>Virginia state runner-up (sophomore year)</td></tr>
+  </table>
+  <p>Code: <a href="https://github.com/LeviMonte">github.com/LeviMonte</a></p>
 </main>
 
-<script src="site.js"></script>
+<footer>Levi Monte · last updated December 2026</footer>
 </body>
 </html>
