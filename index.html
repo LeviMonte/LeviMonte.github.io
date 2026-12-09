@@ -32,7 +32,7 @@
   </figure>
   <p>Spotted lanternflies are an invasive insect spreading across Virginia and much of the East Coast, and they feed on trees, vineyards, and crops. Right now, people mostly fight them by squishing them by hand or spraying whole areas, which hits everything else living there too. I wanted to see if a small drone could find them on its own and treat only the target, especially the egg masses: knock out one egg mass and you stop 30 to 50 bugs before they ever hatch. A Raspberry Pi runs a vision model I trained to spot all four life stages, from egg masses to adults, and when the same target shows up for three frames in a row, it fires a short, precise burst of a mild soap solution.</p>
   <p>Getting it to fly was the hard part. About a dozen test flights, one small motor fire, and a string of flips that the flight logs blamed on a worn-out motor. I replaced all four motors, and it flipped again. What actually fixed it was a full, careful recalibration of the whole flight stack. After that, I used the motor outputs to work out where the center of gravity really sat and moved it from 25% to 3.9% off center. By flight 9, it held within about 1° of its target attitude.</p>
-  <p class="more"><a href="ecovision.html">Full drone page: hardware, the vision model, the failures, and what's next →</a></p>
+  <p class="more"><a href="ecovision.html">Full drone page: hardware, the vision model, and everything that went wrong →</a></p>
 
   <h2 id="spectrometer">A homemade optical spectrometer that measured the Rydberg constant</h2>
   <p class="meta">October 2026 · AutoCAD, Raspberry Pi HQ camera, Python</p>
@@ -57,7 +57,7 @@
     <figcaption>How many of the top 5% of superconductors each strategy found, as a function of how many it "tested."</figcaption>
   </figure>
   <p>Every week there's a new "AI will cure cancer and solve another Millennium Prize problem by Friday" headline, and the projects behind them usually brag about one thing: how accurate their model is. But in a real lab, accuracy isn't what slows you down. Experiments are, and every synthesis costs days and real money. So I built my own engine aimed at efficiency instead: if a model knows how unsure it is, can it find the best materials in fewer experiments? It doesn't discover brand-new materials, at least not yet. That's the next logical step.</p>
-  <p>To test that without a lab, I built one out of public datasets where every material's properties had already been measured (12,888 superconductors, plus a set of small molecules) and only let each search strategy see an answer after it "paid" for one test. Each round, it picked a batch, got those results, retrained, and picked again. Strategies that used the model's predictions found the top materials way faster than random guessing: about 580 of the top 644 superconductors within roughly 2,500 tests, versus around 100 for random.</p>
+  <p>I don't have a synthesis lab, so I built one out of public datasets where every material's properties had already been measured (12,888 superconductors, plus a set of small molecules) and only let each search strategy see an answer after it "paid" for one test. Each round, it picked a batch, got those results, retrained, and picked again. Strategies that used the model's predictions found the top materials way faster than random guessing: about 580 of the top 644 superconductors within roughly 2,500 tests, versus around 100 for random.</p>
   <p class="more"><a href="materials.html">Full materials page: the setup, the two kinds of uncertainty, and the results →</a></p>
 
   <h2 id="jlab">Jefferson Lab: a cheaper way to read cryogenic pressure sensors</h2>
@@ -83,7 +83,7 @@
 
   <h3>Science Olympiad electric vehicles</h3>
   <p class="meta">2025 to now · Arduino, ESP32, C++</p>
-  <p>The event consists of building a car that drives a course and stops on a target as close as possible to a set time, and the course changes every competition. Its early runs were rough. I kept iterating, I wrote my first PID controller, and by the end of the season it was stopping within 5 cm and took Virginia state bronze. This year's car is a full redesign: an ESP32, dual wheel encoders, a gyroscope, and a control page I pull up on my phone at the starting line, all running on 8 AA batteries.</p>
+  <p>The event consists of building a car that drives a course and stops on a target as close as possible to a set time, and the course changes every competition. Its early runs were rough. I kept iterating, wrote my first PID controller, and by the end of the season it was stopping within 5 cm and took Virginia state bronze. This year's car is a full redesign: an ESP32, dual wheel encoders, a gyroscope, and a control page I pull up on my phone at the starting line, all running on 8 AA batteries.</p>
 
   <h3>Algeblock (iOS app)</h3>
   <p class="meta">2026 · Basic Swift</p>

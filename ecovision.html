@@ -27,7 +27,7 @@
 
   <h3>How it works</h3>
   <p>The camera feeds a Raspberry Pi, and the Pi runs a vision model that looks for all four life stages: egg masses, early nymphs, late nymphs, and adults. It won't spray on a single frame, because one weird frame can fool any model, so the same target has to show up three frames in a row. Then a relay kicks the pump on for a 0.6 second burst of mild soap solution, and it waits 8 seconds before it's allowed to spray again.</p>
-  <p>The pump also has a hard limit of 2 seconds, no matter what the rest of my code asks for. A 0.6 second burst is already enough to cover a target, so if the pump is ever still running at 2 seconds, something has gone wrong, and the cap makes sure a bug can't empty the whole tank onto a tree. Flying is a separate job, handled by a Pixhawk 6C running ArduCopter.</p>
+  <p>The pump also has a hard limit of 2 seconds, no matter what the rest of my code asks for. A 0.6 second burst is already enough to cover a target, so if the pump is ever still running at 2 seconds, something has gone wrong, and the cap makes sure a software glitch can't empty the whole tank onto a tree. Flying is a separate job, handled by a Pixhawk 6C running ArduCopter.</p>
 
   <h3>Hardware</h3>
   <table>
