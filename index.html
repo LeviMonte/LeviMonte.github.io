@@ -103,7 +103,7 @@
 
 <script>
 (function(){
-  var imgs=["build-01","build-02","build-03","build-04","build-05","build-06","build-07","build-08","build-09","build-10","build-11","build-12","build-13","build-14","build-15","build-16","build-17","build-18","build-19","build-20"];
+  var imgs=["build-01","build-02","build-03","build-04","build-05","build-06","build-07","build-08","build-09","build-10","build-11","build-12","build-13","build-14","build-15","build-16","build-17","build-18","build-19","build-20","build-21"];
   for(var i=imgs.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=imgs[i];imgs[i]=imgs[j];imgs[j]=t;}
   var box=document.getElementById('slides');
   imgs.forEach(function(n,k){var im=document.createElement('img');im.src='img/'+n+'.jpg';im.alt='';if(k===0)im.className='on';box.appendChild(im);});
