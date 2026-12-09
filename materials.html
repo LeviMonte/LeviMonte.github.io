@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materials prediction engine | Levi Monte</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <p class="name"><a href="index.html" style="text-decoration:none">Levi Monte</a></p>
+  <nav><a href="index.html">← All projects</a><a href="ecovision.html">Drone</a><a href="spectrometer.html">Spectrometer</a></nav>
+</header>
+
+<main>
+  <h2 style="border-top:0;margin-top:1rem">Does knowing what you don't know help you find new materials faster?</h2>
+  <p class="meta">Summer to fall 2026 · solo · Python, PyTorch, scikit-learn, RDKit</p>
+
+  <h3>The question</h3>
+  <p>Most "AI discovers materials" projects report one thing: how accurate the model is. But a lab doesn't care about average accuracy. It cares about how many expensive experiments it takes to find the few materials that are actually great. So my question was narrower: if a model can tell you how unsure it is, does using that uncertainty help you find the best materials in fewer tries?</p>
+
+  <h3>Where it started</h3>
+  <p>Before this, I built a property predictor I called MolPolySim. You type in or draw a structure and it predicts things like glass-transition temperature, density, band gap, and superconducting critical temperature, with an uncertainty on every number. Its glass-transition model got to about 25 K mean error on polymer families it had never seen, and its superconductor model got about 5.7 K mean error on Tc for compounds already known to superconduct.</p>
+  <p>The part that bugged me was where it failed. It did fine on ordinary metals and missed cuprates by up to about 60 K. The model wasn't just wrong there, it was confidently wrong. That made me wonder whether a model that actually knew where it was unsure would search better.</p>
+
+  <h3>The setup</h3>
+  <p>I treated public datasets like a lab with a budget. I hid the labels, gave each search strategy a small random starting set, and let it "test" one batch of candidates at a time, retrain, and pick again. A hit is anything in the true top 5% of the whole dataset. Then I counted how many tests each strategy needed to find the hits.</p>
+  <table>
+    <tr><th>Piece</th><th>What I used</th></tr>
+    <tr><td>Superconductors</td><td>The UCI superconductivity dataset, composition features only. Search pool of 12,888 compounds; the top 5% is 644 of them.</td></tr>
+    <tr><td>Molecules</td><td>A small-molecule set, split by structural family (Murcko scaffolds) so the model can't cheat by memorizing near-duplicates.</td></tr>
+    <tr><td>Model</td><td>A deep ensemble: five neural networks trained from different random starts. Each one predicts a value and its own noise estimate.</td></tr>
+    <tr><td>Strategies</td><td>Random, greedy (pick the best prediction), upper confidence bound (UCB), UCB using only the model's own uncertainty, expected improvement, Thompson sampling, and pure exploration (pick the most uncertain)</td></tr>
+    <tr><td>Fairness</td><td>Five seeds per strategy with 95% confidence bands, a held-out test set no model ever sees, and the top materials kept out of every starting set</td></tr>
+  </table>
+
+  <h3>Two kinds of "unsure"</h3>
+  <p>The ensemble lets you split uncertainty into two pieces, and that split turned out to be the whole point.</p>
+  <ul>
+    <li><b>Noise in the data</b> (aleatoric): some materials just have messy measurements. Each network's own noise estimate, averaged across the five, captures this. Testing these again doesn't teach you much.</li>
+    <li><b>Things the model hasn't learned yet</b> (epistemic): where the five networks disagree with each other. This is the uncertainty worth spending tests on, because a test there actually teaches the model something.</li>
+  </ul>
+  <p>A single network can estimate the first kind but not the second. That's why I needed an ensemble.</p>
+
+  <h3>Result</h3>
+  <figure><img src="img/discovery-efficiency.png" alt="Top 5% superconductors found versus labels acquired, for each strategy" onerror="this.outerHTML='&lt;div class=ph&gt;figure: img/discovery-efficiency.png&lt;/div&gt;'"><figcaption>Top-5% superconductors found vs. number of tests, mean of 5 seeds with 95% bands. The flat lines at the bottom are random search and pure exploration.</figcaption></figure>
+  <p>Strategies that used the model's predictions found the top materials far faster than random search. By about 2,500 tests, greedy and UCB had found roughly 580 of the 644 top superconductors, while random search had found around 100. Pure exploration, which only chases uncertainty, did barely better than random.  So uncertainty on its own isn't enough; it only helps on top of a good prediction.</p>
+
+  <h3>What I'm upfront about</h3>
+  <ul>
+    <li>This is a test on data that already exists. It shows a search strategy works; it doesn't discover a new material.</li>
+    <li>Composition-only superconductor models can only estimate Tc for things already known to superconduct, and they're weakest on cuprates and hydrides, which are exactly the materials people care about most.</li>
+  </ul>
+
+  <h3>What I'd do next</h3>
+  <ul>
+    <li>Add structure features (not just composition) and see if the cuprate gap closes.</li>
+    <li>Test whether the ranking of strategies holds up on a dataset the model has never seen any family of.</li>
+    <li>Talk to someone who runs real synthesis experiments about what a "test" actually costs, and weight the search by that.</li>
+  </ul>
+</main>
+
+<footer><a href="index.html">← Back to all projects</a> · Levi Monte · December 2026</footer>
+</body>
+</html>

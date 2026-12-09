@@ -12,12 +12,12 @@
   <p class="name">Levi Monte</p>
   <p class="sub">Junior, Northern Virginia. I build things, break them, and figure out why.</p>
   <nav>
-    <a href="#drone">Drone</a><a href="#spectrometer">Spectrometer</a><a href="#jlab">Jefferson Lab</a><a href="#ml">Materials ML</a><a href="#smaller">Smaller builds</a><a href="#about">About</a>
+    <a href="ecovision.html">Drone</a><a href="spectrometer.html">Spectrometer</a><a href="materials.html">Materials engine</a><a href="#jlab">Jefferson Lab</a><a href="#smaller">Smaller builds</a><a href="#about">About</a>
   </nav>
 </header>
 
 <main>
-  <p>Hi! This page is mostly a lab notebook. Each project has what I was trying to find out, what I built, what went wrong, and the numbers. The two biggest ones have their own pages if you want the full story.</p>
+  <p>Hi! This page is mostly a lab notebook. Each project has what I was trying to find out, what I built, what went wrong, and the numbers. The three biggest ones have their own pages if you want the full story: <a href="ecovision.html">the drone</a>, <a href="spectrometer.html">the spectrometer</a>, and <a href="materials.html">the materials engine</a>.</p>
 
   <div class="video">
     <!-- Replace VIDEO_ID with the YouTube video ID (the part after watch?v= ) -->
@@ -58,7 +58,7 @@
   <p>I cleaned up the Modbus part into a library, and it's now in the Arduino Library Manager as <a href="https://github.com/LeviMonte/ArduinoRemoteIO">ModbusResponder</a>.</p>
   <p class="caption">No lab hardware, schematics, or data are shown here.</p>
 
-  <h2 id="ml">Does knowing what you don't know help you find materials faster?</h2>
+  <h2 id="ml">A materials prediction engine: does knowing what you don't know help you find materials faster?</h2>
   <p class="meta">Summer to fall 2026 · solo · Python, PyTorch, deep ensembles</p>
   <figure>
     <img src="img/discovery-efficiency.png" alt="Top materials found versus number of tries for each search strategy" onerror="this.outerHTML='&lt;div class=ph&gt;figure: img/discovery-efficiency.png&lt;/div&gt;'">
@@ -66,6 +66,7 @@
   </figure>
   <p>Most "AI finds new materials" projects report how accurate the model is. I wanted to know something more practical: if a model can tell you how unsure it is, does that help you find the best materials in fewer tries? In a real lab, every try costs time and money.</p>
   <p>I hid the best materials in public datasets (a pool of 12,888 superconductors, plus a set of small molecules), then let different search strategies pick one candidate at a time, retrain, and pick again. Strategies that used the model's uncertainty found the top materials much faster than random search. The honest limits: this is a test on data that already exists, not a new material, and superconductor models are worst exactly where it matters most, on cuprates and hydrides.</p>
+  <p class="more"><a href="materials.html">Full writeup: the setup, the two kinds of uncertainty, results, and limits →</a></p>
 
   <h2 id="smaller">Smaller builds</h2>
 
