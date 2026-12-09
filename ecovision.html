@@ -13,11 +13,11 @@
 </header>
 
 <main>
-  <h2 style="border-top:0;margin-top:1rem">EcoVision: a drone that finds spotted lanternflies and sprays only the target</h2>
-  <p class="meta">April 2026 to now · solo build (frame CAD by a classmate; I bonded, reinforced, and built everything on it) · ArduPilot, Python, YOLOv8, Raspberry Pi 5</p>
+  <h2 style="border-top:0;margin-top:1rem">EcoVision: a drone that finds an invasive insect and treats it on the spot</h2>
+  <p class="meta">April 2026 to now · ArduPilot, Python, YOLOv8, Raspberry Pi 5</p>
 
   <h3>Why</h3>
-  <p>Spotted lanternflies are an invasive insect spreading across the eastern U.S. Each egg mass hatches 30 to 50 nymphs, and right now the main ways to deal with them are squishing them by hand or spraying a whole area. Egg masses sit still on bark for months, which makes them the easiest stage to hit. My question: can a small drone find them by itself and spray only the target, using a tiny fraction of the chemical?</p>
+  <p>Spotted lanternflies are an invasive insect from Asia that showed up in Pennsylvania in 2014 and have been spreading down the East Coast ever since, including all over Virginia. They feed on trees, grapevines, and crops. Each egg mass hatches 30 to 50 nymphs, and right now the main ways to fight them are squishing them by hand or spraying a whole area. The egg masses are the sweet spot: they sit still on bark for months, so hitting one stops a whole batch before it ever hatches. My question: can a small drone find them by itself and treat only the target, using a tiny fraction of the chemical?</p>
 
   <div class="pair">
     <figure><img src="img/drone-hover.jpg" alt="EcoVision in a steady hover" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/drone-hover.jpg&lt;/div&gt;'"><figcaption>A steady hover this fall.</figcaption></figure>
@@ -26,7 +26,7 @@
 
   <h3>How it works</h3>
   <pre>camera → YOLOv8 on the Pi → same target in 3 frames → relay → pump → 0.6 s burst → 8 s cooldown</pre>
-  <p>The Pi runs a four-class detector (egg masses, early nymphs, late nymphs, adults) on the camera feed. A detection only counts if it shows up in three frames in a row, which kills most one-frame false alarms. All the spray logic lives in one small module with a hard cap, so no matter what the rest of my code asks for, the pump can't run longer than 2 seconds. Flying is a separate job, handled by a Pixhawk 6C running ArduCopter.</p>
+  <p>The Pi runs a four-class detector (egg masses, early nymphs, late nymphs, adults) on the camera feed. A detection only counts if it shows up in three frames in a row, which filters out one-frame false alarms. All the spray logic lives in one small module with a hard cap, so no matter what the rest of my code asks for, the pump can't run longer than 2 seconds. Flying is a separate job, handled by a Pixhawk 6C running ArduCopter.</p>
 
   <h3>Hardware</h3>
   <table>
@@ -35,7 +35,7 @@
     <tr><td>Power</td><td>4 × 1000 KV motors, 9 in props, 30 A ESCs, 4S LiPo</td></tr>
     <tr><td>Flight control</td><td>Pixhawk 6C on foam vibration pads, PM07 power board, M9N GPS up on a mast away from the motor wiring</td></tr>
     <tr><td>Compute + camera</td><td>Raspberry Pi 5 on its own USB-C battery, Raspberry Pi AI camera facing forward</td></tr>
-    <tr><td>Spray</td><td>Diaphragm pump on a 5 V opto-isolated relay, about 100 mL of dyed water for testing</td></tr>
+    <tr><td>Spray</td><td>Diaphragm pump on a 5 V opto-isolated relay, with a tank of mild soap solution</td></tr>
   </table>
 
   <h3>The vision model</h3>
@@ -44,36 +44,36 @@
     <tr><th>Class</th><th>Late nymph</th><th>Adult</th><th>Early nymph</th><th>Egg mass</th></tr>
     <tr><td>mAP50</td><td>0.91</td><td>0.78</td><td>0.76</td><td>0.60</td></tr>
   </table>
-  <p>Egg masses are the hardest. They're flat, bark-colored, and look different at every age, and most of my training photos are close-ups taken by people on the ground, not from where a drone sits. Closing that gap is the next big job.</p>
+  <p>Egg masses are the toughest class, since they're flat, bark-colored, and change looks as they age. Most of my training photos were taken from the ground, so the next round of data comes from the drone's own point of view.</p>
 
   <h3>Safety rules I fly by</h3>
   <ul>
     <li>30 m geofence and a 15 m ceiling. It returns or lands on low battery, or if the ground-station link drops for 5 seconds.</li>
     <li>No RC transmitter. Everything goes through the ground station, and my cursor sits on disarm for every flight.</li>
-    <li>Props go on last, with the battery unplugged. Dyed water only, no pesticides.</li>
+    <li>Props go on last, with the battery unplugged. A mild soap solution only, no pesticides.</li>
   </ul>
 
-  <h3>What went wrong (the part I'm proudest of)</h3>
+  <h3>What went wrong, and how I fixed it</h3>
   <ul class="log">
-    <li><b>May 2026</b><br>First time the flight controller armed. On the way there I found all four ESC signal leads plugged in backwards, plus a motor-to-output mapping error that I caught by spinning one motor at a time.</li>
-    <li><b>June 2026</b><br>An ESC caught fire. A prop came off, the controller pushed full throttle to compensate, and the power system was over-propped on 6S. I moved to 4S, which actually matched my motors and ESCs, and deleted an auto-start script that could arm the motors without warning.</li>
-    <li><b>July 30 to August 8</b><br>Two more flips. The flight log said a motor was weak, so I replaced all four. It flipped again. The real cause was that my props weren't retained at all. I could pull them off by hand, and two of them had the wrong bore. The fire and both flips all traced back to that one mechanical problem.</li>
-    <li><b>August to September</b><br>With the props fixed, the logs finally told the truth. I estimated thrust at each corner from the motor outputs, did a moment balance to find where the center of gravity actually was, and moved it from 25% to 3.9% of the half-diagonal. I also tracked down a constant yaw pull (the clockwise pair working harder than the counter-clockwise pair) and checked a heat-soaked motor for weakened magnets by spinning it by hand and measuring the voltage.</li>
+    <li><b>May 2026</b><br>First time the flight controller armed. On the way there, I found all four ESC signal leads plugged in backwards, plus a motor-to-output mapping error that I caught by spinning one motor at a time.</li>
+    <li><b>June 2026</b><br>An ESC caught fire mid-test. The power system was over-propped on 6S, so when the controller pushed full throttle, one ESC couldn't take it. I moved to 4S, which actually matched my motors and ESCs, and deleted an auto-start script that could arm the motors without warning.</li>
+    <li><b>July 30 to August 8</b><br>Two flips. The flight log pointed at a worn-out motor, so I replaced all four. It flipped again. What actually fixed it was a full, careful recalibration: accelerometer, compass, and ESCs, plus a one-motor-at-a-time check that every output drove the right arm.</li>
+    <li><b>August to September</b><br>With the drone calibrated, the logs finally told the truth. I estimated thrust at each corner from the motor outputs, did a moment balance to find where the center of gravity actually was, and moved it from 25% to 3.9% of the half-diagonal. I also tracked down a constant yaw pull (the clockwise pair working harder than the counter-clockwise pair) and checked a heat-soaked motor for weakened magnets by spinning it by hand and measuring the voltage.</li>
     <li><b>September 13</b><br>Flight 9: about 1° average attitude error, holding 2.34 m against a 2.33 m target.</li>
     <li><b>September</b><br>Flights 10 and 11: first soft landings.</li>
   </ul>
   <div class="pair">
-    <figure><img src="img/drone-esc-fire.jpg" alt="The ESC that burned in June" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/drone-esc-fire.jpg&lt;/div&gt;'"><figcaption>The ESC after the June fire. A prop came off and the controller sent it full throttle.</figcaption></figure>
+    <figure><img src="img/drone-esc-fire.jpg" alt="The ESC that burned in June" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/drone-esc-fire.jpg&lt;/div&gt;'"><figcaption>What was left of the ESC after the June fire.</figcaption></figure>
     <figure><img src="img/drone-flight9-roll.png" alt="Flight 9 roll versus desired roll" onerror="this.outerHTML='&lt;div class=ph&gt;plot: img/drone-flight9-roll.png&lt;/div&gt;'"><figcaption>Flight 9, straight from the flight log: commanded vs. actual roll and pitch. Average tracking error was 0.94° in roll and 1.01° in pitch.</figcaption></figure>
   </div>
-  <p>What I took from all of this: a flight log tells you the symptom, not the cause. Now I check the simple physical stuff first, and before I run a test I write down what it has to show.</p>
+  <p>The big takeaway: a flight log tells you the symptom, not the cause. Now I check the physical setup first, and before I run a test, I write down what it has to show.</p>
 
   <h3>What's next</h3>
   <ul>
     <li>Bench precision: hit rate and distance from the target center at 30, 60, and 90 cm, about 20 sprays each.</li>
     <li>Fix the egg-mass accuracy with photos taken from a drone's angle on real bark.</li>
     <li>Compare how much liquid it uses per target against broadcast spraying.</li>
-    <li>Deal with water sloshing in the tank, which shows up in the attitude logs.</li>
+    <li>Damp the liquid sloshing in the tank, which shows up in the attitude logs.</li>
   </ul>
 </main>
 

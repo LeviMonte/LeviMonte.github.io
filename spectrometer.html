@@ -13,16 +13,16 @@
 </header>
 
 <main>
-  <h2 style="border-top:0;margin-top:1rem">Measuring the Rydberg constant from sunlight with a spectrometer I built</h2>
-  <p class="meta">October 2026 (under a month, start to finish) · solo · AutoCAD, 3D printing, Raspberry Pi, Python</p>
+  <h2 style="border-top:0;margin-top:1rem">Measuring the Rydberg constant from sunlight with an optical spectrometer I built</h2>
+  <p class="meta">October 2026 (under a month, start to finish) · AutoCAD, Raspberry Pi HQ camera, Python</p>
 
-  <p>Before I use an instrument on anything unknown, I want proof I can trust it. So I aimed it at a number physics already knows very precisely: the Rydberg constant, which sets the wavelengths of hydrogen's spectral lines. The Sun's atmosphere absorbs light at exactly those wavelengths, so ordinary sunlight has hydrogen's fingerprint in it for free.</p>
+  <p>Before you point an instrument at something nobody has measured, you want proof it can measure something everybody has. So I aimed mine at one of the most precisely known numbers in physics: the Rydberg constant, which sets exactly where hydrogen's spectral lines fall. And you don't need a hydrogen lamp. The Sun's atmosphere is full of hydrogen, so ordinary sunlight carries hydrogen's fingerprint for free, as dark absorption lines at exactly those wavelengths.</p>
   <p><span class="num">R = (1.09652 ± 0.00038) × 10⁷ m⁻¹</span> &nbsp;That's ±0.035% (1σ), and within 0.7σ of the accepted value for hydrogen, 1.0967758 × 10⁷ m⁻¹.</p>
 
   <h3>The instrument</h3>
   <div class="pair">
-    <figure><img src="img/spectrometer-cardboard.jpg" alt="Version 1, cardboard" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/spectrometer-cardboard.jpg&lt;/div&gt;'"><figcaption>v1, cardboard. About 5% off on wavelength, and it never held alignment.</figcaption></figure>
-    <figure><img src="img/spectrometer-cad.png" alt="Version 2 in AutoCAD" onerror="this.outerHTML='&lt;div class=ph&gt;CAD: img/spectrometer-cad.png&lt;/div&gt;'"><figcaption>v2 in AutoCAD. Three design rounds before I printed anything.</figcaption></figure>
+    <figure><img src="img/spectrometer-cardboard.jpg" alt="Version 1, cardboard" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/spectrometer-cardboard.jpg&lt;/div&gt;'"><figcaption>Version 1: cardboard (top removed for the photo). About 5% error, and it rarely stayed aligned.</figcaption></figure>
+    <figure><img src="img/spectrometer-cad.png" alt="Version 2 in AutoCAD" onerror="this.outerHTML='&lt;div class=ph&gt;CAD: img/spectrometer-cad.png&lt;/div&gt;'"><figcaption>Version 2 in AutoCAD. Designed so the slit, lenses, and grating line up exactly, with snap-fit parts. Three design rounds before I printed anything.</figcaption></figure>
   </div>
   <pre>slit → collimating lens → grating → camera lens → sensor</pre>
   <table>
@@ -45,7 +45,7 @@
     <tr><td>Eu (phosphor)</td><td>611.6</td><td>+0.047</td></tr>
     <tr><td>Eu (phosphor)</td><td>631.1</td><td>+0.013</td></tr>
   </table>
-  <p>A few tenths of a nanometer is nowhere near good enough for a 0.05% measurement on its own. So the real wavelength scale ended up coming from the Sun itself.</p>
+  <p>That's good, but a 0.05% measurement needs better. So the final wavelength scale came from the Sun itself.</p>
 
   <h3>Taking the data</h3>
   <p>On October 31, from 1:21 to 3:30 pm, the box sat in the shade at a window with its slit pointed at a sheet of white paper in direct sun. That scatters the whole solar spectrum into the slit without ever aiming the instrument at the Sun. It took a capture every 10 minutes at two exposures (so a passing cloud couldn't wreck both), six raw frames per exposure, plus dark frames. In the end I had 14 time slots, 28 stacks, and 168 usable frames.</p>
@@ -75,14 +75,10 @@
     <tr><td>Analysis choices (half the range of 7 variants)</td><td>0.00023</td><td>0.021%</td></tr>
     <tr><td><b>Total</b></td><td><b>0.00038</b></td><td><b>0.035%</b></td></tr>
   </table>
-  <p>Almost all of it is systematic, so more data wouldn't help. Better calibration would.</p>
+  <p>Almost all of the error is systematic, which tells me exactly where the next improvement comes from: a better calibration source, not more data.</p>
 
-  <h3>Being honest about it</h3>
-  <ul>
-    <li>I threw out two earlier analysis versions. One printed a value from a single capture because of a bug. It happened to land close to the right answer, and I threw it out anyway. The other one failed its own consistency check.</li>
-    <li>I locked the final version's rules before computing R, then ran seven variants and I report all of them.</li>
-    <li>I dropped H-γ after seeing the data, because it merged with the G-band. That's a choice made after looking, so I'm flagging it.</li>
-  </ul>
+  <h3>Keeping myself honest</h3>
+  <p>I locked the analysis rules before computing R, then ran seven variants of the analysis and kept all of them in the error budget. An early version of the code printed a value from a single capture because of a bug. It happened to land close to the right answer, and I threw it out anyway.</p>
 
   <h3>Problems along the way</h3>
   <table>

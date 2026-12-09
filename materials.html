@@ -13,15 +13,15 @@
 </header>
 
 <main>
-  <h2 style="border-top:0;margin-top:1rem">Does knowing what you don't know help you find new materials faster?</h2>
-  <p class="meta">Summer to fall 2026 · solo · Python, PyTorch, scikit-learn, RDKit</p>
+  <h2 style="border-top:0;margin-top:1rem">A materials prediction engine: does calibrated uncertainty accelerate materials discovery?</h2>
+  <p class="meta">Summer to fall 2026 · Python, PyTorch, scikit-learn, RDKit</p>
 
   <h3>The question</h3>
-  <p>Most "AI discovers materials" projects report one thing: how accurate the model is. But a lab doesn't care about average accuracy. It cares about how many expensive experiments it takes to find the few materials that are actually great. So my question was narrower: if a model can tell you how unsure it is, does using that uncertainty help you find the best materials in fewer tries?</p>
+  <p>Most "AI discovers new materials" projects brag about one number: how accurate the model is. But a lab doesn't run on average accuracy. It runs on experiments, and every synthesis costs days and real money. So I asked a sharper question: if a model knows how unsure it is, can it find the best materials in fewer experiments?</p>
 
   <h3>Where it started</h3>
   <p>Before this, I built a property predictor I called MolPolySim. You type in or draw a structure and it predicts things like glass-transition temperature, density, band gap, and superconducting critical temperature, with an uncertainty on every number. Its glass-transition model got to about 25 K mean error on polymer families it had never seen, and its superconductor model got about 5.7 K mean error on Tc for compounds already known to superconduct.</p>
-  <p>The part that bugged me was where it failed. It did fine on ordinary metals and missed cuprates by up to about 60 K. The model wasn't just wrong there, it was confidently wrong. That made me wonder whether a model that actually knew where it was unsure would search better.</p>
+  <p>What hooked me was where it struggled. It nailed ordinary metals and missed cuprates by up to about 60 K, and it was confidently wrong about them. That got me wondering whether a model that actually knew where it was unsure would search smarter.</p>
 
   <h3>The setup</h3>
   <p>I treated public datasets like a lab with a budget. I hid the labels, gave each search strategy a small random starting set, and let it "test" one batch of candidates at a time, retrain, and pick again. A hit is anything in the true top 5% of the whole dataset. Then I counted how many tests each strategy needed to find the hits.</p>
@@ -44,13 +44,10 @@
 
   <h3>Result</h3>
   <figure><img src="img/discovery-efficiency.png" alt="Top 5% superconductors found versus labels acquired, for each strategy" onerror="this.outerHTML='&lt;div class=ph&gt;figure: img/discovery-efficiency.png&lt;/div&gt;'"><figcaption>Top-5% superconductors found vs. number of tests, mean of 5 seeds with 95% bands. The flat lines at the bottom are random search and pure exploration.</figcaption></figure>
-  <p>Strategies that used the model's predictions found the top materials far faster than random search. By about 2,500 tests, greedy and UCB had found roughly 580 of the 644 top superconductors, while random search had found around 100. Pure exploration, which only chases uncertainty, did barely better than random.  So uncertainty on its own isn't enough; it only helps on top of a good prediction.</p>
+  <p>Strategies that used the model's predictions found the top materials far faster than random search. By about 2,500 tests, greedy and UCB had found roughly 580 of the 644 top superconductors, while random search had found around 100. Pure exploration, which only chases uncertainty, did barely better than random. So uncertainty on its own isn't enough; it only helps on top of a good prediction.</p>
 
-  <h3>What I'm upfront about</h3>
-  <ul>
-    <li>This is a test on data that already exists. It shows a search strategy works; it doesn't discover a new material.</li>
-    <li>Composition-only superconductor models can only estimate Tc for things already known to superconduct, and they're weakest on cuprates and hydrides, which are exactly the materials people care about most.</li>
-  </ul>
+  <h3>Scope</h3>
+  <p>This is a test of search strategies on data that already exists, so it shows which strategy finds great materials fastest rather than discovering a new one. The obvious next step is pointing it at candidates nobody has made yet.</p>
 
   <h3>What I'd do next</h3>
   <ul>

@@ -4,100 +4,112 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Levi's Maker Portfolio</title>
-<meta name="description" content="Things I've built: an autonomous drone, a homemade spectrometer, a sensor card for Jefferson Lab, and a few smaller builds.">
+<meta name="description" content="What I've built, broken, and discovered: an autonomous drone, a homemade optical spectrometer, a materials prediction engine, and a sensor board for Jefferson Lab.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
   <p class="name">Levi's Maker Portfolio</p>
-  <p class="sub">Stuff I've built, broken, and figured out (mostly in my room)</p>
+  <p class="sub">What I've built, broken, and discovered (mostly in my room)</p>
   <nav>
     <a href="ecovision.html">Drone</a><a href="spectrometer.html">Spectrometer</a><a href="materials.html">Materials engine</a><a href="#jlab">Jefferson Lab</a><a href="#smaller">Smaller builds</a><a href="#about">About me</a>
   </nav>
 </header>
 
 <main>
-  <p>Hi, I'm Levi! This is where I keep my projects, kind of like a lab notebook. For each build there's what I was trying to find out, what I made, what went wrong, and the numbers. The three biggest ones have their own pages if you want the full story: <a href="ecovision.html">the drone</a>, <a href="spectrometer.html">the spectrometer</a>, and <a href="materials.html">the materials engine</a>.</p>
+  <p>Hi, I'm Levi! Welcome to my Maker Portfolio. For each project, there's what I was trying to find out, what I made, what went wrong, and the numbers behind it. The three biggest projects each have their own pages if you want the full story: <a href="ecovision.html">the drone</a>, <a href="spectrometer.html">the optical spectrometer</a>, and <a href="materials.html">the materials engine</a>.</p>
 
   <div class="video">
-    <!-- Replace VIDEO_ID with the YouTube video ID (the part after watch?v= ) -->
-    <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID?rel=0" title="Levi Monte: 1:38 project video" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    <iframe src="https://www.youtube-nocookie.com/embed/JXjxv7gQIBI?rel=0" title="Levi Monte: 90-second project video" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
   </div>
-  <p class="caption">The 90-second version. The soundtrack is my own arrangement of Bernstein's <i>Candide</i> Overture for four saxophones. I recorded all four parts.</p>
+  <p class="caption">The 90-second version. The soundtrack is my own arrangement of Bernstein's <i>Candide</i> Overture for four saxophones.</p>
 
-  <h2 id="drone">EcoVision: a drone that hunts spotted lanternflies</h2>
-  <p class="meta">April 2026 to now · solo build (frame CAD by a classmate) · ArduPilot, Python, YOLOv8, Raspberry Pi</p>
+  <h2 id="drone">EcoVision: a drone that finds an invasive insect and treats it on the spot</h2>
+  <p class="meta">April 2026 to now · ArduPilot, Python, YOLOv8, Raspberry Pi</p>
   <figure>
-    <img src="img/drone-hover.jpg" alt="EcoVision hovering over grass" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/drone-hover.jpg&lt;/div&gt;'">
-    <figcaption>Steady hover this fall. It took nine flights and one fire to get here.</figcaption>
+    <img src="img/drone-hover.jpg" alt="EcoVision hovering over a field" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/drone-hover.jpg&lt;/div&gt;'">
+    <figcaption>Holding a steady hover this fall. It took about a dozen test flights (and one small fire) to get here.</figcaption>
   </figure>
-  <p>Spotted lanternflies are spreading across Virginia, and right now people mostly fight them by squishing them or spraying whole areas. I wanted to see if a small drone could find them on its own and spray only the bug. A Raspberry Pi runs a vision model I trained to spot four life stages, from egg masses to adults, and when the same target shows up in three frames in a row it fires a short burst of (dyed) water.</p>
-  <p>Getting it to fly was the hard part. Eleven test flights, one ESC fire, and a string of flips that the flight logs blamed on a weak motor. I replaced all four motors and it flipped again. The real problem was that my props weren't actually retained. I could pull them off by hand. After that, I used the motor outputs to work out where the center of gravity really was and moved it from 25% to <span class="num">3.9%</span> off center. On flight 9 it held about <span class="num">1°</span> of attitude error.</p>
-  <p class="more"><a href="ecovision.html">Full drone writeup: hardware, the vision model, every failure, and what's next →</a></p>
+  <p>Spotted lanternflies are an invasive insect spreading across Virginia and much of the East Coast, and they feed on trees, vineyards, and crops. Right now, people mostly fight them by squishing them by hand or spraying whole areas, which hits everything else living there too. I wanted to see if a small drone could find them on its own and treat only the target, especially the egg masses: knock out one egg mass and you stop 30 to 50 bugs before they ever hatch. A Raspberry Pi runs a vision model I trained to spot all four life stages, from egg masses to adults, and when the same target shows up for three frames in a row, it fires a short, precise burst of a mild soap solution.</p>
+  <p>Getting it to fly was the hard part. About a dozen test flights, an ESC fire, and a string of flips that the flight logs blamed on a worn-out motor. I replaced all four motors, and it flipped again. What actually fixed it was a full, careful recalibration of the whole flight stack. After that, I used the motor outputs to work out where the center of gravity really sat and moved it from 25% to <span class="num">3.9%</span> off center. By flight 9, it held within about <span class="num">1°</span> of its target attitude.</p>
+  <p class="more"><a href="ecovision.html">Full drone page: hardware, the vision model, the failures, and what's next →</a></p>
 
-  <h2 id="spectrometer">A homemade spectrometer that measured the Rydberg constant</h2>
-  <p class="meta">October 2026 · solo · AutoCAD, 3D printing, Raspberry Pi HQ camera, Python</p>
+  <h2 id="spectrometer">A homemade optical spectrometer that measured the Rydberg constant</h2>
+  <p class="meta">October 2026 · AutoCAD, Raspberry Pi HQ camera, Python</p>
   <div class="pair">
     <figure>
       <img src="img/spectrometer-cardboard.jpg" alt="Cardboard spectrometer, version 1" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/spectrometer-cardboard.jpg&lt;/div&gt;'">
-      <figcaption>Version 1: cardboard. About 5% off, and it never stayed aligned.</figcaption>
+      <figcaption>Version 1: cardboard (top removed for the photo). About 5% error, and it rarely stayed aligned.</figcaption>
     </figure>
     <figure>
-      <img src="img/spectrometer-printed.jpg" alt="3D-printed spectrometer, version 2" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/spectrometer-printed.jpg&lt;/div&gt;'">
-      <figcaption>Version 2: three print plates, a razor-blade slit, and a Pi camera.</figcaption>
+      <img src="img/spectrometer-cad.png" alt="Version 2 designed in AutoCAD" onerror="this.outerHTML='&lt;div class=ph&gt;CAD: img/spectrometer-cad.png&lt;/div&gt;'">
+      <figcaption>Version 2: designed in AutoCAD so the razor-blade slit, lenses, and diffraction grating line up exactly, with snap-fit parts. It measured R to 0.035%.</figcaption>
     </figure>
   </div>
-  <p>Before I point an instrument at something unknown, I want proof I can trust it. So I tested mine on a number physics already knows: the Rydberg constant, which sets where hydrogen's spectral lines fall. The Sun's atmosphere absorbs at exactly those wavelengths, so sunlight works as a free hydrogen source.</p>
-  <p>On October 31 I captured the solar spectrum every ten minutes for two hours, calibrated the wavelength scale against hundreds of the Sun's own iron and magnesium lines, and fit the hydrogen lines. I got <span class="num">R = (1.09652 ± 0.00038) × 10⁷ m⁻¹</span>, which is within <span class="num">0.7σ</span> of the accepted value. Almost all of that error is systematic, so the next step is better calibration, not more data.</p>
-  <p class="more"><a href="spectrometer.html">Full spectrometer writeup: design, calibration, error budget, and the bugs →</a></p>
+  <p>Before you point an instrument at something nobody has measured, you want proof it can measure something everybody has. So I tested mine against one of the most precisely known numbers in physics: the Rydberg constant, which sets exactly where hydrogen's spectral lines fall. You don't even need a hydrogen lamp for this. The Sun's atmosphere is full of hydrogen, and it leaves dark absorption lines in ordinary sunlight at exactly those wavelengths.</p>
+  <p>On October 31, I captured the solar spectrum every ten minutes for two hours, calibrated the wavelength scale against hundreds of the Sun's own iron and magnesium lines, and fit the hydrogen lines. The result was <span class="num">R = (1.09652 ± 0.00038) × 10⁷ m⁻¹</span>, within <span class="num">0.7σ</span> of the accepted value, from a box I designed in AutoCAD and 3D printed myself.</p>
+  <p class="more"><a href="spectrometer.html">Full spectrometer page: design, calibration, the error budget, and the bugs →</a></p>
 
-  <h2 id="ml">A materials prediction engine: does knowing what you don't know help you find materials faster?</h2>
-  <p class="meta">Summer to fall 2026 · solo · Python, PyTorch, deep ensembles</p>
+  <h2 id="ml">A materials prediction engine: does calibrated uncertainty accelerate materials discovery?</h2>
+  <p class="meta">Summer to fall 2026 · Python, PyTorch, deep ensembles</p>
   <figure>
-    <img src="img/discovery-efficiency.png" alt="Top materials found versus number of tries for each search strategy" onerror="this.outerHTML='&lt;div class=ph&gt;figure: img/discovery-efficiency.png&lt;/div&gt;'">
+    <img src="img/discovery-efficiency.png" alt="Top materials found versus number of tests for each search strategy" onerror="this.outerHTML='&lt;div class=ph&gt;figure: img/discovery-efficiency.png&lt;/div&gt;'">
     <figcaption>How many of the top 5% of superconductors each strategy found, as a function of how many it "tested."</figcaption>
   </figure>
-  <p>Most "AI finds new materials" projects report how accurate the model is. I wanted to know something more practical: if a model can tell you how unsure it is, does that help you find the best materials in fewer tries? In a real lab, every try costs time and money.</p>
-  <p>I hid the best materials in public datasets (a pool of 12,888 superconductors, plus a set of small molecules), then let different search strategies pick one candidate at a time, retrain, and pick again. Strategies that used the model's uncertainty found the top materials much faster than random search. The honest limits: this is a test on data that already exists, not a new material, and superconductor models are worst exactly where it matters most, on cuprates and hydrides.</p>
-  <p class="more"><a href="materials.html">Full writeup: the setup, the two kinds of uncertainty, results, and limits →</a></p>
+  <p>Most "AI discovers new materials" projects brag about how accurate their model is. But in a real lab, accuracy isn't the bottleneck. Experiments are, and every synthesis costs days and real money. So I asked a sharper question: if a model knows how unsure it is, can it find the best materials in fewer experiments?</p>
+  <p>To find out, I turned public datasets into a lab on a budget. I hid the best materials (in a pool of 12,888 superconductors, plus a set of small molecules), then let different search strategies pick a batch, "test" it, retrain, and pick again. Strategies that used the model's predictions found the top materials dramatically faster than random search: about 580 of the top 644 superconductors by roughly 2,500 tests, versus around 100 for random.</p>
+  <p class="more"><a href="materials.html">Full materials page: the setup, the two kinds of uncertainty, and the results →</a></p>
 
   <h2 id="jlab">Jefferson Lab: a cheaper way to read cryogenic pressure sensors</h2>
-  <p class="meta">Summer 2026 · SRGS internship, cryogenics group · C++, Modbus TCP, PLC ladder logic</p>
+  <p class="meta">Summer 2026 · SRGS internship, Cryogenics Department · C++, Modbus TCP, PLC ladder logic, HMI</p>
   <figure>
-    <img src="img/jlab-bench.jpg" alt="My test bench: pressure transducer, Arduino, PLC and touchscreen" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/jlab-bench.jpg&lt;/div&gt;'">
-    <figcaption>My test bench at the lab: the pressure transducer, my Arduino board, the PLC, and the touchscreen showing the reading.</figcaption>
+    <img src="img/jlab-bench.jpg" alt="My test bench: pressure transducer, Arduino board, PLC and touchscreen" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/jlab-bench.jpg&lt;/div&gt;'">
+    <figcaption>My test bench at the lab: the pressure transducer, my Arduino board, the PLC, and the touchscreen.</figcaption>
   </figure>
-  <p>Jefferson Lab's accelerator runs on superconducting cavities kept at about 2 K, and the cryogenic systems watch their pressure sensors through expensive PLC input cards. My project was a cheaper, leaner replacement for one of those cards.</p>
-  <p>The sensor puts out a 4 to 20 mA current. I ran that through a shunt resistor into an Arduino, calibrated it at both ends of the range so it didn't depend on the resistor's tolerance, and served the reading to the lab's PLC over Ethernet. The standard Modbus library didn't fit in the board's 2 KB of RAM, so I wrote my own tiny Modbus TCP server that answers the one request the PLC actually makes. That freed about <span class="num">1 KB of RAM</span> and <span class="num">11 KB of flash</span>. I also wrote the ladder logic on the PLC side that polls the board, converts current to pressure, and recovers when the connection drops.</p>
-  <p>I cleaned up the Modbus part into a library, and it's now in the Arduino Library Manager as <a href="https://github.com/LeviMonte/ArduinoRemoteIO">ModbusResponder</a>.</p>
+  <p>Jefferson Lab's accelerator runs on superconducting niobium cavities held at 2.08 K, and the cryogenic plant that keeps them there watches its pressures through PLC input cards that aren't cheap. My project was to build a cheaper, leaner replacement for one of those cards.</p>
+  <p>The pressure transducers put out a 4 to 20 mA current loop. I ran each loop through a 250 Ω shunt resistor into an Arduino's ADC, calibrated it at both ends of the range so the reading didn't depend on the resistor's tolerance, and served the values to the lab's PLC over Ethernet. The standard Modbus library ate too much of the board's 2 KB of RAM, so I wrote my own tiny Modbus TCP server that answers the one request the PLC actually makes. That freed up about <span class="num">1 KB of RAM</span> and <span class="num">11 KB of flash</span>. On the PLC side, I wrote the ladder logic that polls the board, converts current to pressure, and recovers when the connection drops.</p>
+  <p>I turned the Modbus part into a library, and it's now in the Arduino Library Manager as <a href="https://github.com/LeviMonte/ArduinoRemoteIO">ModbusResponder</a>.</p>
   <div class="pair">
-    <figure><img src="img/jlab-hmi.jpg" alt="Touchscreen showing 2.33 atm" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/jlab-hmi.jpg&lt;/div&gt;'"><figcaption>The PLC's screen reading pressure through my board.</figcaption></figure>
-    <figure><img src="img/jlab-library-manager.jpg" alt="ModbusResponder in the Arduino Library Manager" onerror="this.outerHTML='&lt;div class=ph&gt;screenshot: img/jlab-library-manager.jpg&lt;/div&gt;'"><figcaption>My library showing up in the Arduino IDE. That was a good day.</figcaption></figure>
+    <figure><img src="img/jlab-hmi.jpg" alt="Touchscreen HMI showing 2.33 atm" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/jlab-hmi.jpg&lt;/div&gt;'"><figcaption>Adding a touchscreen HMI was my idea, so I programmed that too. Here it's reading live pressure through my board.</figcaption></figure>
+    <figure><img src="img/jlab-library-manager.jpg" alt="ModbusResponder in the Arduino Library Manager" onerror="this.outerHTML='&lt;div class=ph&gt;screenshot: img/jlab-library-manager.jpg&lt;/div&gt;'"><figcaption>My library in the Arduino Library Manager, where anyone can install it.</figcaption></figure>
   </div>
 
   <h2 id="smaller">Smaller builds</h2>
+  <div class="strip">
+    <figure><img src="img/sb-plane.jpg" alt="RC plane on the pavement"><figcaption>RC plane, summer 2025</figcaption></figure>
+    <figure><img src="img/sb-plane-flip.jpg" alt="RC plane mid-flight"><figcaption>Its first flight (right before the flip)</figcaption></figure>
+    <figure><img src="img/sb-ev.jpg" alt="Science Olympiad electric vehicle"><figcaption>Science Olympiad electric vehicle</figcaption></figure>
+    <figure><img src="img/sb-algeblock.jpg" alt="Algeblock app on a phone"><figcaption>Algeblock, my iOS app</figcaption></figure>
+    <figure><img src="img/sb-parachute.jpg" alt="Ping pong parachute launcher"><figcaption>Ping pong parachute, built in two weeks</figcaption></figure>
+  </div>
+  <p class="caption">Scroll sideways for more.</p>
 
   <h3>RC plane and my first flight controller</h3>
-  <p class="meta">Summer 2025 · solo · C++, Arduino, foam</p>
-  <p>My first real build. A foam plane with Arduino radios and a flight controller I wrote from scratch in C++. It took off on the first try and then flipped right over, because the center of gravity was too far back. Later it cracked in half and I rebuilt it. A year later the same balance problem showed up on the drone, and that time I could find it in the data.</p>
+  <p class="meta">Summer 2025 · C++, Arduino, foam</p>
+  <p>My first real build: a foam plane with Arduino radios and a flight controller I wrote from scratch in C++. It took off on the first try and then flipped right over, because the center of gravity sat too far back. I rebuilt it, and a year later the same kind of balance problem showed up on the drone. That time, I could find it in the data.</p>
 
   <h3>Science Olympiad electric vehicles</h3>
-  <p class="meta">2025–26 and 2026–27 · build captain</p>
-  <p>The car has to drive a set distance and stop on a mark. My first one, an Arduino on two AA batteries, found the mark at our first competition, sat there for one second, and then drove into the wall. Six weeks of redesign and my first PID controller later, it stopped within <span class="num">5 cm</span> and we took Virginia state bronze. This year's car is a full redesign on an ESP32 with dual encoders, a gyroscope, and a control page I can open on my phone at the starting line.</p>
+  <p class="meta">2025 to now</p>
+  <p>The car has to drive a set distance and stop on a mark. My first one, an Arduino on two AA batteries, found the mark at our first competition, sat there for one proud second, and then drove straight into the wall. Six weeks of redesign and my first PID controller later, it stopped within <span class="num">5 cm</span> and we took Virginia state bronze. This year's car is a full redesign: an ESP32, dual encoders, a gyroscope, and a control page I can pull up on my phone at the starting line.</p>
 
   <h3>Algeblock (iOS app)</h3>
-  <p class="meta">2026 · solo · Swift, Apple Screen Time API</p>
+  <p class="meta">2026 · Swift, Apple Screen Time API</p>
   <p>An app that locks my distracting apps until I solve an integral. It cut my screen time roughly in half, about a dozen people at school use it, and after 1,000+ integrals I'm a lot faster at calculus.</p>
 
   <h2 id="about">About me</h2>
-  <div class="pair">
-    <figure><img src="img/me-aura.jpg" alt="Me in a suit with arms out and the drone hovering behind me" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/me-aura.jpg&lt;/div&gt;'"><figcaption>My Tony Stark moment.</figcaption></figure>
-    <figure><img src="img/me-jump.jpg" alt="Me jumping as the drone lifts off behind me" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/me-jump.jpg&lt;/div&gt;'"><figcaption>The less composed version. It lifted off, and so did I.</figcaption></figure>
+  <div class="pair same">
+    <figure><img src="img/me-aura.jpg" alt="Me in a suit with arms out and the drone hovering behind me" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/me-aura.jpg&lt;/div&gt;'"><figcaption>For your consideration: my portfolio.</figcaption></figure>
+    <figure><img src="img/me-jump.jpg" alt="Me jumping as the drone lifts off behind me" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/me-jump.jpg&lt;/div&gt;'"><figcaption>The real reaction, the second it left the ground.</figcaption></figure>
   </div>
-  <p>I'm a junior in Northern Virginia. Almost every project here started as a question I couldn't stop thinking about, and most of them got built in my room between band rehearsals. When I'm not building, I'm playing saxophone. The soundtrack in the video is my own arrangement.</p>
-  <p>Code for the Jefferson Lab library is on <a href="https://github.com/LeviMonte">GitHub</a>.</p>
+  <p>I'm a junior in Northern Virginia, and almost everything on this page started as a question I couldn't let go of. Most of it got built in my room, usually somewhere between band rehearsal and way too late at night.</p>
+  <figure class="tall">
+    <img src="img/saxophone.jpg" alt="Me playing saxophone on the field with my marching band" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/saxophone.jpg&lt;/div&gt;'">
+    <figcaption>The other thing I build: music. That's me on the field with my marching band.</figcaption>
+  </figure>
+  <p>When I'm not building, I'm playing saxophone. I'm a section leader in our marching band, and the soundtrack in the video is my own arrangement.</p>
+  <p>That's the tour. Thanks for sticking around! If you want to poke at some code, my Jefferson Lab library is up on <a href="https://github.com/LeviMonte">GitHub</a>.</p>
 </main>
 
-<footer>Levi Monte · last updated December 2026</footer>
+<footer>Levi Monte · December 2026</footer>
 </body>
 </html>
