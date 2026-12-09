@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Levi Monte | projects</title>
+<title>Maker Portfolio | Levi Monte</title>
 <meta name="description" content="Things I've built: an autonomous drone, a homemade spectrometer, a sensor card for Jefferson Lab, and a few smaller builds.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <p class="name">Levi Monte</p>
-  <p class="sub">Junior, Northern Virginia. I build things, break them, and figure out why.</p>
+  <p class="name">Maker Portfolio</p>
+  <p class="sub">Levi Monte · things I've built, broken, and figured out</p>
   <nav>
-    <a href="ecovision.html">Drone</a><a href="spectrometer.html">Spectrometer</a><a href="materials.html">Materials engine</a><a href="#jlab">Jefferson Lab</a><a href="#smaller">Smaller builds</a><a href="#about">About</a>
+    <a href="ecovision.html">Drone</a><a href="spectrometer.html">Spectrometer</a><a href="materials.html">Materials engine</a><a href="#jlab">Jefferson Lab</a><a href="#smaller">Smaller builds</a><a href="#about">The builder</a>
   </nav>
 </header>
 
 <main>
-  <p>Hi! This page is mostly a lab notebook. Each project has what I was trying to find out, what I built, what went wrong, and the numbers. The three biggest ones have their own pages if you want the full story: <a href="ecovision.html">the drone</a>, <a href="spectrometer.html">the spectrometer</a>, and <a href="materials.html">the materials engine</a>.</p>
+  <p>Hi! This is my maker portfolio, kept like a lab notebook. Each project has what I was trying to find out, what I built, what went wrong, and the numbers. The three biggest ones have their own pages if you want the full story: <a href="ecovision.html">the drone</a>, <a href="spectrometer.html">the spectrometer</a>, and <a href="materials.html">the materials engine</a>.</p>
 
   <div class="video">
     <!-- Replace VIDEO_ID with the YouTube video ID (the part after watch?v= ) -->
@@ -51,13 +51,6 @@
   <p>On October 31 I captured the solar spectrum every ten minutes for two hours, calibrated the wavelength scale against hundreds of the Sun's own iron and magnesium lines, and fit the hydrogen lines. I got <span class="num">R = (1.09652 ± 0.00038) × 10⁷ m⁻¹</span>, which is within <span class="num">0.7σ</span> of the accepted value. Almost all of that error is systematic, so the next step is better calibration, not more data.</p>
   <p class="more"><a href="spectrometer.html">Full spectrometer writeup: design, calibration, error budget, and the bugs →</a></p>
 
-  <h2 id="jlab">Jefferson Lab: a cheaper way to read cryogenic pressure sensors</h2>
-  <p class="meta">Summer 2026 · SRGS internship, cryogenics group · C++, Modbus TCP, PLC ladder logic</p>
-  <p>Jefferson Lab's accelerator runs on superconducting cavities kept at about 2 K, and the cryogenic systems watch their pressure sensors through expensive PLC input cards. My project was a cheaper, leaner replacement for one of those cards.</p>
-  <p>The sensor puts out a 4 to 20 mA current. I ran that through a shunt resistor into an Arduino, calibrated it at both ends of the range so it didn't depend on the resistor's tolerance, and served the reading to the lab's PLC over Ethernet. The standard Modbus library didn't fit in the board's 2 KB of RAM, so I wrote my own tiny Modbus TCP server that answers the one request the PLC actually makes. That freed about <span class="num">1 KB of RAM</span> and <span class="num">11 KB of flash</span>. I also wrote the ladder logic on the PLC side that polls the board, converts current to pressure, and recovers when the connection drops.</p>
-  <p>I cleaned up the Modbus part into a library, and it's now in the Arduino Library Manager as <a href="https://github.com/LeviMonte/ArduinoRemoteIO">ModbusResponder</a>.</p>
-  <p class="caption">No lab hardware, schematics, or data are shown here.</p>
-
   <h2 id="ml">A materials prediction engine: does knowing what you don't know help you find materials faster?</h2>
   <p class="meta">Summer to fall 2026 · solo · Python, PyTorch, deep ensembles</p>
   <figure>
@@ -67,6 +60,13 @@
   <p>Most "AI finds new materials" projects report how accurate the model is. I wanted to know something more practical: if a model can tell you how unsure it is, does that help you find the best materials in fewer tries? In a real lab, every try costs time and money.</p>
   <p>I hid the best materials in public datasets (a pool of 12,888 superconductors, plus a set of small molecules), then let different search strategies pick one candidate at a time, retrain, and pick again. Strategies that used the model's uncertainty found the top materials much faster than random search. The honest limits: this is a test on data that already exists, not a new material, and superconductor models are worst exactly where it matters most, on cuprates and hydrides.</p>
   <p class="more"><a href="materials.html">Full writeup: the setup, the two kinds of uncertainty, results, and limits →</a></p>
+
+  <h2 id="jlab">Jefferson Lab: a cheaper way to read cryogenic pressure sensors</h2>
+  <p class="meta">Summer 2026 · SRGS internship, cryogenics group · C++, Modbus TCP, PLC ladder logic</p>
+  <p>Jefferson Lab's accelerator runs on superconducting cavities kept at about 2 K, and the cryogenic systems watch their pressure sensors through expensive PLC input cards. My project was a cheaper, leaner replacement for one of those cards.</p>
+  <p>The sensor puts out a 4 to 20 mA current. I ran that through a shunt resistor into an Arduino, calibrated it at both ends of the range so it didn't depend on the resistor's tolerance, and served the reading to the lab's PLC over Ethernet. The standard Modbus library didn't fit in the board's 2 KB of RAM, so I wrote my own tiny Modbus TCP server that answers the one request the PLC actually makes. That freed about <span class="num">1 KB of RAM</span> and <span class="num">11 KB of flash</span>. I also wrote the ladder logic on the PLC side that polls the board, converts current to pressure, and recovers when the connection drops.</p>
+  <p>I cleaned up the Modbus part into a library, and it's now in the Arduino Library Manager as <a href="https://github.com/LeviMonte/ArduinoRemoteIO">ModbusResponder</a>.</p>
+  <p class="caption">No lab hardware, schematics, or data are shown here.</p>
 
   <h2 id="smaller">Smaller builds</h2>
 
@@ -82,22 +82,15 @@
   <p class="meta">2026 · solo · Swift, Apple Screen Time API</p>
   <p>An app that locks my distracting apps until I solve an integral. It cut my screen time roughly in half, about a dozen people at school use it, and after 1,000+ integrals I'm a lot faster at calculus.</p>
 
-  <h2 id="about">About me</h2>
-  <figure>
-    <img src="img/me.jpg" alt="Levi Monte" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/me.jpg&lt;/div&gt;'">
-  </figure>
-  <p>I taught myself Algebra 2 through Calculus BC in ninth grade and I'm taking multivariable now. Most of what I build starts as a question I can't stop thinking about.</p>
-  <p>Outside of building, I play saxophone. I'm a section leader and one of three soloists in a marching band that's won the Virginia state championship three years in a row, and I arrange music by ear. About 80 hours a year I teach music to students with special needs through United Sound, and I tutor friends in calculus and chemistry.</p>
-  <table>
-    <tr><th>Competition</th><th>Role</th><th>Result</th></tr>
-    <tr><td>Science Olympiad, Electric Vehicle</td><td>Build captain</td><td>Virginia state bronze</td></tr>
-    <tr><td>Science Olympiad, Cybersecurity</td><td>Team member</td><td>Virginia state runner-up</td></tr>
-    <tr><td>CyberPatriot</td><td>Linux/Cisco captain</td><td>Platinum tier</td></tr>
-    <tr><td>Academic Team</td><td>Captain</td><td>Virginia state runner-up (sophomore year)</td></tr>
-  </table>
-  <p>Code: <a href="https://github.com/LeviMonte">github.com/LeviMonte</a></p>
+  <h2 id="about">The builder</h2>
+  <div class="pair">
+    <figure><img src="img/me-jump.jpg" alt="Me jumping as the drone lifts off behind me" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/me-jump.jpg&lt;/div&gt;'"><figcaption>The drone lifted off, and so did I.</figcaption></figure>
+    <figure><img src="img/me-aura.jpg" alt="Me in a suit with arms out and the drone hovering behind me" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/me-aura.jpg&lt;/div&gt;'"><figcaption>Same field, slightly more composed.</figcaption></figure>
+  </div>
+  <p>I'm Levi, a junior in Northern Virginia. Almost everything on this page started as a question I couldn't stop thinking about, and most of it got built in my room between band rehearsals. I play saxophone, and the soundtrack in the video is my own arrangement.</p>
+  <p>Code for the Jefferson Lab library is on <a href="https://github.com/LeviMonte">GitHub</a>.</p>
 </main>
 
-<footer>Levi Monte · last updated December 2026</footer>
+<footer>Levi Monte · maker portfolio · last updated December 2026</footer>
 </body>
 </html>
