@@ -17,13 +17,13 @@
   <p class="meta">Summer to fall 2026 · Python, PyTorch, scikit-learn, RDKit</p>
 
   <h3>The question</h3>
-  <p>Every week there's a new "AI will cure cancer and solve another Millennium Prize problem by Friday" headline, and the projects behind them usually brag about one thing: how accurate their model is. But a real lab doesn't run on average accuracy. It runs on experiments, and every synthesis costs days and real money. So I built my own engine aimed at efficiency instead: if a model knows how unsure it is, can it find the best materials in fewer experiments?</p>
+  <p>Every week there's a new "AI will cure cancer and solve another Millennium Prize problem by Friday" headline, and the projects behind them usually brag about one thing: how accurate their model is. But a real lab doesn't run on average accuracy. It runs on experiments, and every synthesis costs days and real money. So I built my own engine aimed at efficiency instead: if a model knows how unsure it is, can it find the best materials in fewer experiments? It doesn't discover brand-new materials, at least not yet. That's the next logical step.</p>
 
   <h3>Where it started</h3>
-  <p>Before this, I played around with the property predictors you can find online. They all work about the same way: you type in or draw a structure, and they predict things like glass-transition temperature, density, band gap, or superconducting critical temperature. What I noticed was that they were usually painfully slow, often way off, and almost none of them told you how sure they were. A prediction that's confidently wrong is worse than no prediction at all, and that's what got me thinking about uncertainty in the first place.</p>
+  <p>Before this, I played around with the property predictors you can find online. They all work about the same way: you type in or draw a structure, and they predict things like glass-transition temperature, density, band gap, or superconducting critical temperature. What I noticed was that they were usually painfully slow, often way off, and almost none of them told you how sure they were. That last part bugged me the most, and it's what got me thinking about uncertainty in the first place.</p>
 
   <h3>The setup</h3>
-  <p>I don't have a synthesis lab, so I built a pretend one out of public datasets where every answer was already measured. Each search strategy started with a small random set of known results and could only see another material's real value after it "paid" for a test. Every round, it picked a batch, got those results back, retrained, and picked again. A hit is anything in the true top 5% of the whole dataset. Then I counted how many tests each strategy needed to find the hits.</p>
+  <p>I don't have a synthesis lab, so I built one out of public datasets where every material's properties had already been measured. Each search strategy started with a small random set of known results and could only see another material's real value after it "paid" for a test. Every round, it picked a batch, got those results back, retrained, and picked again. A hit is anything in the true top 5% of the whole dataset. Then I counted how many tests each strategy needed to find the hits.</p>
   <table>
     <tr><th>Piece</th><th>What I used</th></tr>
     <tr><td>Superconductors</td><td>The UCI superconductivity dataset, composition features only. Search pool of 12,888 compounds; the top 5% is 644 of them.</td></tr>
@@ -44,9 +44,6 @@
   <h3>Result</h3>
   <figure><img src="img/discovery-efficiency.png" alt="Top 5% superconductors found versus labels acquired, for each strategy" onerror="this.outerHTML='&lt;div class=ph&gt;figure: img/discovery-efficiency.png&lt;/div&gt;'"><figcaption>Top-5% superconductors found vs. number of tests, mean of 5 seeds with 95% bands. The flat lines at the bottom are random search and pure exploration.</figcaption></figure>
   <p>Strategies that used the model's predictions found the top materials far faster than random search. By about 2,500 tests, greedy and UCB had found roughly 580 of the 644 top superconductors, while random search had found around 100. Pure exploration, which only chases uncertainty, did barely better than random. So uncertainty on its own isn't enough; it only helps on top of a good prediction.</p>
-
-  <h3>Scope</h3>
-  <p>Everything here was already measured, so this shows which search strategy finds great materials fastest. It doesn't discover a brand-new material on its own, at least not yet.</p>
 </main>
 
 <footer><a href="index.html">← Back to all projects</a> · Levi Monte · December 2026</footer>
