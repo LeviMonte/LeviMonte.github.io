@@ -25,13 +25,13 @@
   <p class="caption">The 90-second version. The soundtrack is my own arrangement of Bernstein's <i>Candide</i> Overture for four saxophones.</p>
 
   <h2 id="drone">EcoVision: an autonomous drone that finds a local invasive insect and treats it on the spot</h2>
-  <p class="meta">November 2025 to now · ArduPilot, Python, YOLOv8, Raspberry Pi</p>
+  <p class="meta">April 2026 to now · ArduPilot, Python, YOLOv8, Raspberry Pi</p>
   <figure>
     <img src="img/drone-hover.jpg" alt="EcoVision hovering over a field" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/drone-hover.jpg&lt;/div&gt;'">
-    <figcaption>Holding a steady hover this fall. It took 11 test flights (and one small motor fire) to get here.</figcaption>
+    <figcaption>Holding a steady hover this fall. It took about a dozen test flights (and one small motor fire) to get here.</figcaption>
   </figure>
   <p>Spotted lanternflies are an invasive insect spreading across Virginia and much of the East Coast, and they feed on trees, vineyards, and crops. Right now, people mostly fight them by squishing them by hand or spraying whole areas, which hits everything else living there too. I wanted to see if a small drone could find them on its own and treat only the target, especially the egg masses: knock out one egg mass and you stop 30 to 50 bugs before they ever hatch. A Raspberry Pi runs a vision model I trained to spot all four life stages, from egg masses to adults, and when the same target shows up for three frames in a row, it fires a short, precise burst of a mild soap solution.</p>
-  <p>Getting it to fly was the hard part. Eleven test flights, one small motor fire, and a string of flips that the flight logs blamed on a worn-out motor. I replaced all four motors, and it flipped again. The real problem: the flight controller had its motor numbers assigned to the wrong corners, and my motor test kept passing because I'd checked it against the wrong numbering. Four parameter changes and a full recalibration later, it flew. After that, I used the motor outputs to work out where the center of gravity really sat and moved it from 25% to 3.9% off center. By flight 9, it held within about 1° of its target attitude.</p>
+  <p>Getting it to fly was the hard part. About a dozen test flights, one small motor fire, and a string of flips that the flight logs blamed on a worn-out motor. I replaced all four motors, and it flipped again. The real problems were props that weren't secured tightly enough and a miscalibrated setup. Once I fixed both and recalibrated everything carefully, it flew. After that, I used the motor outputs to work out where the center of gravity really sat and moved it from 25% to 3.9% off center. By flight 9, it held within about 1° of its target attitude.</p>
   <p class="more"><a href="ecovision.html">Full drone page: hardware, the vision model, and everything that went wrong →</a></p>
 
   <h2 id="spectrometer">A homemade optical spectrometer that measured the Rydberg constant</h2>
