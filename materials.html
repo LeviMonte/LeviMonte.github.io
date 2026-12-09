@@ -17,14 +17,14 @@
   <p class="meta">Summer to fall 2026 · Python, PyTorch, scikit-learn, RDKit</p>
 
   <h3>The question</h3>
-  <p>Most "AI discovers new materials" projects brag about one number: how accurate the model is. But a lab doesn't run on average accuracy. It runs on experiments, and every synthesis costs days and real money. So I asked a sharper question: if a model knows how unsure it is, can it find the best materials in fewer experiments?</p>
+  <p>Every week there's a new "AI will cure cancer and solve the Riemann hypothesis by Friday" headline, and the projects behind them usually brag about one thing: how accurate the model is. I know, I'm about to make another AI project. But a real lab doesn't run on average accuracy. It runs on experiments, and every synthesis costs days and real money. So my question was narrower: if a model knows how unsure it is, can it find the best materials in fewer experiments?</p>
 
   <h3>Where it started</h3>
   <p>Before this, I built a property predictor I called MolPolySim. You type in or draw a structure and it predicts things like glass-transition temperature, density, band gap, and superconducting critical temperature, with an uncertainty on every number. Its glass-transition model got to about 25 K mean error on polymer families it had never seen, and its superconductor model got about 5.7 K mean error on Tc for compounds already known to superconduct.</p>
   <p>What hooked me was where it struggled. It nailed ordinary metals and missed cuprates by up to about 60 K, and it was confidently wrong about them. That got me wondering whether a model that actually knew where it was unsure would search smarter.</p>
 
   <h3>The setup</h3>
-  <p>I treated public datasets like a lab with a budget. I hid the labels, gave each search strategy a small random starting set, and let it "test" one batch of candidates at a time, retrain, and pick again. A hit is anything in the true top 5% of the whole dataset. Then I counted how many tests each strategy needed to find the hits.</p>
+  <p>I don't have a synthesis lab, so I built a pretend one out of public datasets where every answer was already measured. Each search strategy started with a small random set of known results and could only see another material's real value after it "paid" for a test. Every round, it picked a batch, got those results back, retrained, and picked again. A hit is anything in the true top 5% of the whole dataset. Then I counted how many tests each strategy needed to find the hits.</p>
   <table>
     <tr><th>Piece</th><th>What I used</th></tr>
     <tr><td>Superconductors</td><td>The UCI superconductivity dataset, composition features only. Search pool of 12,888 compounds; the top 5% is 644 of them.</td></tr>
@@ -37,8 +37,8 @@
   <h3>Two kinds of "unsure"</h3>
   <p>The ensemble lets you split uncertainty into two pieces, and that split turned out to be the whole point.</p>
   <ul>
-    <li><b>Noise in the data</b> (aleatoric): some materials just have messy measurements. Each network's own noise estimate, averaged across the five, captures this. Testing these again doesn't teach you much.</li>
-    <li><b>Things the model hasn't learned yet</b> (epistemic): where the five networks disagree with each other. This is the uncertainty worth spending tests on, because a test there actually teaches the model something.</li>
+    <li>Noise in the data (aleatoric): some materials just have messy measurements. Each network's own noise estimate, averaged across the five, captures this. Testing these again doesn't teach you much.</li>
+    <li>Things the model hasn't learned yet (epistemic): where the five networks disagree with each other. This is the uncertainty worth spending tests on, because a test there actually teaches the model something.</li>
   </ul>
   <p>A single network can estimate the first kind but not the second. That's why I needed an ensemble.</p>
 

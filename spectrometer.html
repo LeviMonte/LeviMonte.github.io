@@ -16,22 +16,22 @@
   <h2 style="border-top:0;margin-top:1rem">Measuring the Rydberg constant from sunlight with an optical spectrometer I built</h2>
   <p class="meta">October 2026 (under a month, start to finish) · AutoCAD, Raspberry Pi HQ camera, Python</p>
 
-  <p>Before you point an instrument at something nobody has measured, you want proof it can measure something everybody has. So I aimed mine at one of the most precisely known numbers in physics: the Rydberg constant, which sets exactly where hydrogen's spectral lines fall. And you don't need a hydrogen lamp. The Sun's atmosphere is full of hydrogen, so ordinary sunlight carries hydrogen's fingerprint for free, as dark absorption lines at exactly those wavelengths.</p>
-  <p><span class="num">R = (1.09652 ± 0.00038) × 10⁷ m⁻¹</span> &nbsp;That's ±0.035% (1σ), and within 0.7σ of the accepted value for hydrogen, 1.0967758 × 10⁷ m⁻¹.</p>
+  <p>I wanted my own spectrometer because splitting light into its colors and reading what's in it is just cool. To prove mine actually worked, I went after the Rydberg constant of hydrogen, one of the most precisely known numbers in physics. I didn't need a hydrogen lamp, either. There's a giant ball of hydrogen hanging in the sky every day, and its fingerprint is already printed in ordinary sunlight.</p>
+  <p>My result: R = 10,965,200 ± 3,800 per meter. That's an uncertainty of 0.035%, and it lands within 0.7 standard deviations of the accepted value for hydrogen, 10,967,758 per meter.</p>
 
   <h3>The instrument</h3>
   <div class="pair">
     <figure><img src="img/spectrometer-cardboard.jpg" alt="Version 1, cardboard" onerror="this.outerHTML='&lt;div class=ph&gt;photo: img/spectrometer-cardboard.jpg&lt;/div&gt;'"><figcaption>Version 1: cardboard (top removed for the photo). About 5% error, and it rarely stayed aligned.</figcaption></figure>
-    <figure><img src="img/spectrometer-cad.png" alt="Version 2 in AutoCAD" onerror="this.outerHTML='&lt;div class=ph&gt;CAD: img/spectrometer-cad.png&lt;/div&gt;'"><figcaption>Version 2 in AutoCAD. Designed so the slit, lenses, and grating line up exactly, with snap-fit parts. Three design rounds before I printed anything.</figcaption></figure>
+    <figure><img class="fit" src="img/spectrometer-cad.png" alt="Version 2 in AutoCAD" onerror="this.outerHTML='&lt;div class=ph&gt;CAD: img/spectrometer-cad.png&lt;/div&gt;'"><figcaption>Version 2 in AutoCAD. Designed so the slit, lenses, and grating line up exactly, with snap-fit parts. Three design rounds before I printed anything.</figcaption></figure>
   </div>
-  <pre>slit → collimating lens → grating → camera lens → sensor</pre>
+  <p>Light comes in through the slit, a lens straightens it out, the grating fans it into colors, and a second lens focuses that onto the camera sensor.</p>
   <table>
     <tr><th>Part</th><th>What I used</th></tr>
     <tr><td>Slit</td><td>Two razor blades, gap set with a 0.15 mm feeler gauge</td></tr>
     <tr><td>Collimator</td><td>Achromatic lens, f = 95 mm</td></tr>
     <tr><td>Grating</td><td>1000 line/mm transmission film</td></tr>
     <tr><td>Camera</td><td>Raspberry Pi HQ camera (Sony IMX477, 12-bit raw) with a 16 mm lens, at 33° to the beam. Covers 365 to 765 nm at about 0.20 nm per pixel.</td></tr>
-    <tr><td>Body</td><td>Black PLA, three print plates (about 400 g), friction and snap fits</td></tr>
+    <tr><td>Body</td><td>Black PLA, 3D printed at my local library on three print plates (about 400 g), friction and snap fits</td></tr>
     <tr><td>Software</td><td>Python on a Pi 3B+: live view at boot, raw capture with auto-exposure and saturation checks, calibration, analysis</td></tr>
   </table>
 
@@ -48,7 +48,7 @@
   <p>That's good, but a 0.05% measurement needs better. So the final wavelength scale came from the Sun itself.</p>
 
   <h3>Taking the data</h3>
-  <p>On October 31, from 1:21 to 3:30 pm, the box sat in the shade at a window with its slit pointed at a sheet of white paper in direct sun. That scatters the whole solar spectrum into the slit without ever aiming the instrument at the Sun. It took a capture every 10 minutes at two exposures (so a passing cloud couldn't wreck both), six raw frames per exposure, plus dark frames. In the end I had 14 time slots, 28 stacks, and 168 usable frames.</p>
+  <p>On Halloween, from 1:21 to 3:30 pm, the box sat in the shade at a window with its slit pointed at a sheet of white paper in direct sun. That scatters the whole solar spectrum into the slit without ever aiming the instrument at the Sun. It took a capture every 10 minutes at two exposures (so a passing cloud couldn't wreck both), six raw frames per exposure, plus dark frames. In the end I had 14 time slots, 28 stacks, and 168 usable frames.</p>
   <figure><img src="img/spectrum-vs-atlas.png" alt="Measured solar spectrum against the Kitt Peak atlas" onerror="this.outerHTML='&lt;div class=ph&gt;plot: img/spectrum-vs-atlas.png&lt;/div&gt;'"><figcaption>One of my spectra (blue) on top of the Kitt Peak solar atlas blurred to my resolution (red).</figcaption></figure>
 
   <h3>Analysis</h3>
@@ -69,11 +69,11 @@
 
   <h3>Error budget</h3>
   <table>
-    <tr><th>Source</th><th>Size (10⁷ m⁻¹)</th><th>Share of R</th></tr>
-    <tr><td>Statistical (scatter over 14 slots)</td><td>0.00001</td><td>0.001%</td></tr>
-    <tr><td>Systematic (scale model, blend correction, resolution)</td><td>0.00031</td><td>0.028%</td></tr>
-    <tr><td>Analysis choices (half the range of 7 variants)</td><td>0.00023</td><td>0.021%</td></tr>
-    <tr><td><b>Total</b></td><td><b>0.00038</b></td><td><b>0.035%</b></td></tr>
+    <tr><th>Source</th><th>Size (per meter)</th><th>Share of R</th></tr>
+    <tr><td>Statistical (scatter over 14 slots)</td><td>100</td><td>0.001%</td></tr>
+    <tr><td>Systematic (scale model, blend correction, resolution)</td><td>3,100</td><td>0.028%</td></tr>
+    <tr><td>Analysis choices (half the range of 7 variants)</td><td>2,300</td><td>0.021%</td></tr>
+    <tr><td>Total</td><td>3,800</td><td>0.035%</td></tr>
   </table>
   <p>Almost all of the error is systematic, which tells me exactly where the next improvement comes from: a better calibration source, not more data.</p>
 

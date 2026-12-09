@@ -47,10 +47,17 @@ li{margin:.25rem 0}
 footer{color:var(--soft);font-size:.8rem;padding:40px 20px 50px;font-family:ui-sans-serif,-apple-system,Helvetica,Arial,sans-serif}
 @media print{nav,.video{display:none}body{background:#fff}}
 
-/* side-scrolling strip for smaller builds */
-.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin:12px 0 0}
-.strip figure{flex:0 0 260px;margin:0;scroll-snap-align:start}
-.strip img{width:260px;height:180px;object-fit:cover;border-radius:3px;border:1px solid var(--rule);display:block}
-/* matching photo pairs */
-.pair.same img{aspect-ratio:4/3;object-fit:cover;height:auto}
-figure.tall{max-width:420px;margin-left:auto;margin-right:auto}
+/* side-by-side images always match */
+.pair figure{margin:16px 0 0}
+.pair img{aspect-ratio:4/3;object-fit:cover;height:auto}
+.pair img.fit{object-fit:contain;background:#fff}
+/* about me: three across, same size */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.trio figure{margin:16px 0 0}
+.trio img{aspect-ratio:1/1;object-fit:cover;height:auto}
+.trio img.sax{object-position:50% 30%}
+@media (max-width:560px){.trio{grid-template-columns:1fr}}
+/* smaller builds: rotating photos */
+.slides{position:relative;aspect-ratio:4/3;max-width:560px;margin:14px auto 0;border-radius:3px;overflow:hidden;border:1px solid var(--rule);background:#eee}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s;border:0;border-radius:0}
+.slides img.on{opacity:1}
